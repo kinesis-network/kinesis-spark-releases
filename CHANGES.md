@@ -2,6 +2,17 @@
 
 # What's new in Spark
 
+## 0.4.23 (2 December 2026)
+
+### Cafes
+
+- **Free PanCafe, without reading the side bar.** At the same cafes (switched on per cafe, as in 0.4.22), when
+  PanCafe's lock screen disappears at start-up or after a lock and its lock window still shows no session open, the PC
+  now counts as free while only the side bar is left. When a customer logs in, that changes within seconds and Spark
+  stops; a program opened, a PanCafe notice or menu, or a session shown in the side bar also stops it at once. After a
+  restart Spark waits 45 s before starting Linux, as a returning customer's session can take half a minute to come
+  back. Everywhere else Spark behaves exactly as in 0.4.22.
+
 ## 0.4.22 (2 December 2026)
 
 ### Cafes

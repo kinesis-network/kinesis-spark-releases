@@ -2,6 +2,17 @@
 
 # Spark'ta yenilikler
 
+## 0.4.23 (2 Aralık 2026)
+
+### Kafeler
+
+- **Ücretsiz PanCafe, yan çubuk okunmadan.** Aynı kafelerde (0.4.22'deki gibi kafe kafe açılır) PanCafe'nin kilit
+  ekranı açılışta ya da bir kilitten sonra kaybolduğunda kilit penceresi hâlâ açık oturum olmadığını gösteriyorsa,
+  yalnızca yan çubuk kaldığı sürece bilgisayar boş sayılır. Bir müşteri giriş yaptığında bu birkaç saniye içinde değişir
+  ve Spark durur; açılan bir program, bir PanCafe duyurusu ya da menüsü veya yan çubukta görünen bir oturum da onu hemen
+  durdurur. Yeniden başlatmadan sonra Spark, dönen bir müşterinin oturumu yarım dakikada geri gelebildiği için Linux'u
+  başlatmadan önce 45 sn bekler. Başka her yerde Spark 0.4.22'deki gibi çalışır.
+
 ## 0.4.22 (2 Aralık 2026)
 
 ### Kafeler
