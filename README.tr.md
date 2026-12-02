@@ -33,7 +33,7 @@ Bu rehberle kurulumu bütün kafe için tek seferde yaparsınız. Bir kez yapman
 
    Kodu **kendi** hesabınızda oluşturun, size yardım eden birinin hesabında değil: her bilgisayar kodun geldiği hesaba katılır ve kazanç o hesaba gider. İmajı kaydettikten sonra o sayfada asla **Regenerate**'e basmayın: henüz katılmamış bilgisayarlar artık katılamaz.
    </details>
-7. **Bitirip kaydedin.** Kalan ekranları geçin. Daha önce hiç Spark olmamış bir imajda Spark bir kez durur ve **Bu işlem bu kafedeki her bilgisayarı Kinesis'te yeni bir node yapar** der: bu kafede daha önce hiç Spark olmadıysa **Devam et: her bilgisayar yeni bir node olsun**'a tıklayın. Olduysa (bilgisayarları hesabınızda zaten varsa) orada durun ve **support@kinesis.network** adresine yazın; bilgisayarlar hesaptaki yerlerini korusun. Son ekranda **Bitir**'e tıklayın. Spark **Kurulum tamamlandı** dediğinde imajı disksiz sisteminizde her zamanki gibi kaydedin (CCBoot: bu bilgisayarın imajını Super Client olarak kaydedin) ve yazma korumasını yeniden açın.
+7. **Bitirip kaydedin.** Kalan ekranları geçin. Son ekranda **Bitir**'e tıklayın. Spark **Kurulum tamamlandı** dediğinde imajı disksiz sisteminizde her zamanki gibi kaydedin (CCBoot: bu bilgisayarın imajını Super Client olarak kaydedin) ve yazma korumasını yeniden açın.
 8. **Çalıştığını kontrol edin.** Bir kafe bilgisayarını her zamanki gibi açın. Birkaç dakika içinde Kinesis hesabınızda **Provide** > **Fleet** altında görünür. Kasadan o bilgisayara müşteri oturumu açın: Spark yaklaşık 20 saniyede durur. Yeniden kilitleyin: Spark yaklaşık bir dakikada işe döner.
 
 Bu kadar. İleride güncellemek için 3. ve 4. adımları tekrarlayın: Spark kendiliğinden **Bu kafe imajını güncelle** ekranıyla açılır ve her bilgisayar hesabınızdaki yerini korur.

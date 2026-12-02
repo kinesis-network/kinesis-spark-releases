@@ -2,6 +2,31 @@
 
 # Spark'ta yenilikler
 
+## 0.4.21 (2 Aralık 2026)
+
+### Kafeler
+
+- **EveryCafe.** EveryCafe (Ülkem Net) kullanan kafeler, kafe kurulumunda onay ekranı ve kanca satırı olmadan
+  tanınır. Spark EveryCafe'nin kendi oturum kaydını okur: müşteri oturumu açıldıktan (ya da personel bilgisayarda
+  oturum açtıktan) yaklaşık 2 saniye sonra durur; oturum kapandıktan 5 saniye sonra bilgisayar boş görünür, 20
+  saniye kapalı kaldığında Spark yeniden çalışır. EveryCafe
+  çalışmıyorsa Spark kapalı kalır. Diğer kafe yazılımları eskisi gibi çalışır.
+- **Yeni node sorusu yok.** Daha önce hiç Spark olmamış bir imajın kurulumu artık yeni node'lar için durup sormaz;
+  doğrudan devam eder. `--confirm-new-nodes` veren betikler çalışmaya devam eder (bu anahtar artık yok sayılır).
+
+### Ev bilgisayarları
+
+- **Spark'ın Linux diski için sürücüyü seçin.** Spark'ın Linux ortamı ve çalıştırdığı uygulamalar tek büyük bir
+  dosyada durur. Bilgisayarınızda birden fazla sabit, dahili sürücü varsa kurulum artık hangisine kurulacağını sorar,
+  her sürücünün boş alanını gösterir ve en geniş olanı belirtir. Başka birini seçmezseniz C: seçili kalır. Seçim
+  kurulumda bir kez yapılır; Spark'ın zaten kurulu olduğu bir bilgisayarın diski C:'de kalır.
+- **Daha yumuşak boş alan kontrolü.** Kurulum artık yalnızca seçilen sürücüde 15 GB'tan az boş alan varsa durur;
+  15 ile 40 GB arasında uyarır ve yine de devam edebilirsiniz. Yalnızca seçilen sürücü sayılır.
+- **Dolan sürücü yeni işi duraklatır.** Spark'ın Linux diskinin olduğu sürücüde boş alan 8 GB'ın altına düşünce
+  Spark yeni iş almaz; 12 GB'ın üstüne çıkınca kendiliğinden yeniden başlar. Bu, diski C:'de kalan her ev bilgisayarı
+  için de geçerlidir. Servis uygulamadan önce güncellenir; henüz güncellenmemiş uygulama, disk sistem sürücüsündeyse
+  bunu İngilizce "Paused: the system drive is nearly full" olarak gösterir.
+
 ## 0.4.20
 
 0.4.18'den bu yana her şey. (0.4.19 tek bir kafede denenen bir test sürümüydü, hiç yayımlanmadı.) Kurulu bilgisayarlar
@@ -20,6 +45,8 @@ adımları).
   Spark artık yalnızca kartın bildirdiğini kaydeder; yanlış "GPU dondu" ve "GPU düzeldi" uyarıları biter.
 - **Orijinal CCBoot ve PanCafe Pro.** 0.4.17'den beri destekleniyor, şimdi daha hızlı: Spark PanCafe'nin kilit
   ekranını, bir sonraki 2 saniyelik kontrolünü beklemeden, Windows onu gösterdiği ya da gizlediği anda fark eder.
+  Kilit ekranındaki bilgisayar 5 saniye sonra boş görünür, 20 saniye kilitli kaldığında Spark çalışmaya başlar; bu
+  sürede geri dönen müşteri hiçbir şeyin başlamadığını görür.
 - **Açılış türü hemen okunur.** Orijinal CCBoot'ta Spark, bilgisayarın müşteri bilgisayarı olarak mı yoksa düzenleme
   (Super Client) modunda mı açıldığını artık hemen okur. CCBoot'un kaydı bunu söylediğinde müşteri
   bilgisayarları açılıştan hemen sonra çalışmaya başlar, 2,5 dakikalık bekleme olmadan.

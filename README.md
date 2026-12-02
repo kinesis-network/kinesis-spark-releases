@@ -33,7 +33,7 @@ This guide sets it up for your whole cafe at once. You do it one time.
 
    Make the code in **your own** account, not the account of someone helping you: every PC joins the account the code came from, and that account gets the earnings. After saving the image, never press **Regenerate** on that page: PCs that have not joined yet could no longer join.
    </details>
-7. **Finish and save.** Go through the last screens. On an image that has never had Spark, Spark stops once and says **This makes every PC of this cafe a new node on Kinesis**: if this cafe never had Spark, click **Continue: make every PC a new node**. If it did (its PCs are already in your account), stop there and email **support@kinesis.network**, so its PCs keep their place. On the last one, click **Finish**. When Spark says **Setup is finished**, save the image in your diskless system the way you always do (CCBoot: save this PC's image as Super Client), and turn write protection back on.
+7. **Finish and save.** Go through the last screens. On the last one, click **Finish**. When Spark says **Setup is finished**, save the image in your diskless system the way you always do (CCBoot: save this PC's image as Super Client), and turn write protection back on.
 8. **Check that it works.** Start one cafe PC as usual. Within a few minutes, it appears in your Kinesis account under **Provide** > **Fleet**. Open a customer session on it from the cashier PC: Spark stops within about 20 seconds. Lock it again: Spark goes back to work within about a minute.
 
 Done. To update later, repeat steps 3 and 4: Spark opens on **Update this venue image** by itself, and every PC keeps its place in your account.

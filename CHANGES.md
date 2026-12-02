@@ -2,6 +2,31 @@
 
 # What's new in Spark
 
+## 0.4.21 (2 December 2026)
+
+### Cafes
+
+- **EveryCafe.** Cafes running EveryCafe (Ülkem Net) are recognised by venue setup with no consent screen and no hook
+  lines. Spark reads EveryCafe's own session log: it stops about 2 seconds after a customer's session opens (or staff
+  sign in at the PC); 5 seconds after the session closes the PC shows as free, and Spark starts working once it has
+  stayed closed for 20 seconds. If EveryCafe is not running, Spark stays off.
+  Other cafe software works exactly as before.
+- **No new-nodes question.** Setting up an image that has never had Spark no longer stops to ask about new nodes; it
+  goes straight on. Scripts that pass `--confirm-new-nodes` keep working (the switch is now ignored).
+
+### Home PCs
+
+- **Choose the drive for Spark's Linux disk.** Spark's Linux environment and the apps it runs live in one large file.
+  If your PC has more than one fixed, internal drive, setup now asks which one it goes on, shows each drive's free
+  space and names the roomiest. C: stays selected unless you pick another. The choice is made once at install; a PC
+  that already has Spark keeps its disk on C:.
+- **A softer free-space check.** Setup now stops only under 15 GB free on the chosen drive; from 15 to 40 GB it warns
+  and you can continue anyway. Only the chosen drive counts.
+- **A full drive pauses new work.** When the drive with Spark's Linux disk falls under 8 GB free, Spark takes no new
+  work, and starts again by itself over 12 GB. This also applies to every home PC whose disk stays on C:. The service
+  updates before the app; an app not yet updated shows this as "Paused: the system drive is nearly full" when the disk
+  is on the system drive.
+
 ## 0.4.20
 
 Everything since 0.4.18. (0.4.19 was a test build at one cafe and was never published.) Installed PCs update by
@@ -18,7 +43,9 @@ themselves; a cafe image gets it at its next image update (steps 3 and 4 of the 
 - **The GPU freeze watch is gone.** It judged freezes from power readings and could call a finished job a freeze. Spark
   now only records what the card reports, so the false "GPU frozen" and "GPU recovered" warnings stop.
 - **Original CCBoot and PanCafe Pro.** Supported since 0.4.17, now faster: Spark now notices PanCafe's lock screen as
-  Windows shows or hides it, instead of at its next 2-second check.
+  Windows shows or hides it, instead of at its next 2-second check. A PC at the lock screen shows as free after 5
+  seconds and Spark starts working once it has stayed locked for 20 seconds, so a customer back within that time finds
+  nothing started.
 - **The boot type is read right away.** With the original CCBoot, Spark now reads at once whether a PC started as a
   customer PC or in edit (Super Client) mode. When CCBoot's log says which, customer PCs start working straight
   after boot, without the 2.5-minute wait.
