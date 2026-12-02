@@ -2,6 +2,17 @@
 
 # What's new in Spark
 
+## 0.4.22 (2 December 2026)
+
+### Cafes
+
+- **Free PanCafe.** At cafes running the free PanCafe, whose lock window disappears a few seconds after a PC starts (or
+  after a remote-desktop session ends) and leaves only PanCafe's side bar, Spark can read the side bar itself: when the
+  bar shows no open session, the PC counts as free. Switched on per cafe from the Spark Console; everywhere else, and
+  wherever the bar cannot be read, Spark behaves exactly as in 0.4.21.
+- **More detail in the cafe log.** The cafe software's version and what changes on the screen are now recorded, so
+  questions from the field can be answered from telemetry.
+
 ## 0.4.21 (2 December 2026)
 
 ### Cafes
@@ -11,6 +22,8 @@
   sign in at the PC); 5 seconds after the session closes the PC shows as free, and Spark starts working once it has
   stayed closed for 20 seconds. If EveryCafe is not running, Spark stays off.
   Other cafe software works exactly as before.
+- **PanCafe lock screen.** A PC at PanCafe's lock screen shows as free after 5 seconds, and Spark starts working once
+  it has stayed locked for 20 seconds, so a customer back within that time finds nothing started.
 - **No new-nodes question.** Setting up an image that has never had Spark no longer stops to ask about new nodes; it
   goes straight on. Scripts that pass `--confirm-new-nodes` keep working (the switch is now ignored).
 
@@ -43,9 +56,7 @@ themselves; a cafe image gets it at its next image update (steps 3 and 4 of the 
 - **The GPU freeze watch is gone.** It judged freezes from power readings and could call a finished job a freeze. Spark
   now only records what the card reports, so the false "GPU frozen" and "GPU recovered" warnings stop.
 - **Original CCBoot and PanCafe Pro.** Supported since 0.4.17, now faster: Spark now notices PanCafe's lock screen as
-  Windows shows or hides it, instead of at its next 2-second check. A PC at the lock screen shows as free after 5
-  seconds and Spark starts working once it has stayed locked for 20 seconds, so a customer back within that time finds
-  nothing started.
+  Windows shows or hides it, instead of at its next 2-second check.
 - **The boot type is read right away.** With the original CCBoot, Spark now reads at once whether a PC started as a
   customer PC or in edit (Super Client) mode. When CCBoot's log says which, customer PCs start working straight
   after boot, without the 2.5-minute wait.

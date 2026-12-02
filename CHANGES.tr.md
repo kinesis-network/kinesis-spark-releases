@@ -2,6 +2,17 @@
 
 # Spark'ta yenilikler
 
+## 0.4.22 (2 Aralık 2026)
+
+### Kafeler
+
+- **Ücretsiz PanCafe.** Kilit ekranı bilgisayar açıldıktan (ya da uzak masaüstü oturumu bittikten) birkaç saniye sonra
+  kaybolan ve yalnızca PanCafe'nin yan çubuğunu bırakan ücretsiz PanCafe kullanan kafelerde Spark yan çubuğun kendisini
+  okuyabilir: çubukta açık oturum yoksa bilgisayar boş sayılır. Spark Console'dan kafe kafe açılır; başka her yerde ve
+  çubuğun okunamadığı her durumda Spark 0.4.21'deki gibi çalışır.
+- **Kafe kaydında daha fazla ayrıntı.** Kafe yazılımının sürümü ve ekranda değişenler artık kaydedilir; sahadan gelen
+  sorular telemetriden yanıtlanabilir.
+
 ## 0.4.21 (2 Aralık 2026)
 
 ### Kafeler
@@ -11,6 +22,8 @@
   oturum açtıktan) yaklaşık 2 saniye sonra durur; oturum kapandıktan 5 saniye sonra bilgisayar boş görünür, 20
   saniye kapalı kaldığında Spark yeniden çalışır. EveryCafe
   çalışmıyorsa Spark kapalı kalır. Diğer kafe yazılımları eskisi gibi çalışır.
+- **PanCafe kilit ekranı.** PanCafe'nin kilit ekranındaki bilgisayar 5 saniye sonra boş görünür, 20 saniye kilitli
+  kaldığında Spark çalışmaya başlar; bu sürede geri dönen müşteri hiçbir şeyin başlamadığını görür.
 - **Yeni node sorusu yok.** Daha önce hiç Spark olmamış bir imajın kurulumu artık yeni node'lar için durup sormaz;
   doğrudan devam eder. `--confirm-new-nodes` veren betikler çalışmaya devam eder (bu anahtar artık yok sayılır).
 
@@ -45,8 +58,6 @@ adımları).
   Spark artık yalnızca kartın bildirdiğini kaydeder; yanlış "GPU dondu" ve "GPU düzeldi" uyarıları biter.
 - **Orijinal CCBoot ve PanCafe Pro.** 0.4.17'den beri destekleniyor, şimdi daha hızlı: Spark PanCafe'nin kilit
   ekranını, bir sonraki 2 saniyelik kontrolünü beklemeden, Windows onu gösterdiği ya da gizlediği anda fark eder.
-  Kilit ekranındaki bilgisayar 5 saniye sonra boş görünür, 20 saniye kilitli kaldığında Spark çalışmaya başlar; bu
-  sürede geri dönen müşteri hiçbir şeyin başlamadığını görür.
 - **Açılış türü hemen okunur.** Orijinal CCBoot'ta Spark, bilgisayarın müşteri bilgisayarı olarak mı yoksa düzenleme
   (Super Client) modunda mı açıldığını artık hemen okur. CCBoot'un kaydı bunu söylediğinde müşteri
   bilgisayarları açılıştan hemen sonra çalışmaya başlar, 2,5 dakikalık bekleme olmadan.
