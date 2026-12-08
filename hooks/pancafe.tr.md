@@ -7,8 +7,7 @@ Bu, [kurulum rehberinin](https://github.com/kinesis-network/kinesis-spark-releas
 **PanCafe'ye eklenecek bir şey yok.** Spark her bilgisayarda PanCafe'nin kendi kilit ekranını görür (TayNet'te bir bilgisayardaki denemede her kilitlemede ve her oturum açılışında görüldü, 23 Kasım 2026): kilit ekranı
 görünürken bilgisayar boştur ve Spark çalışır; müşteri oturumu açıkken Spark durur; PanCafe çalışmıyorken Spark kapalı kalır.
 
-Kurulum sırasında (rehberin 5. adımı) Spark bir **PanCafe kontrolü** ekranı gösterir. Orada iki satır isteğe bağlı olarak
-listelenir: eklemeyin. PanCafe'de oturum açılınca ya da bilgisayar kilitlenince komut çalıştıran bir ayar yok (TayNet'te kontrol
+Kurulum sırasında (rehberin 5. adımı) Spark bir **PanCafe kontrolü** ekranı gösterir. Orada hiçbir satır istenmez. PanCafe'de oturum açılınca ya da bilgisayar kilitlenince komut çalıştıran bir ayar yok (TayNet'te kontrol
 edildi, 23 Kasım 2026); satırları girecek bir yer yoktur ve Spark'ın bunlara ihtiyacı yoktur: kilit ekranına bakar.
 
 Oturum bitince PanCafe müşterinin programlarını kapatır; Spark'ın tepsi uygulaması da bunlardan biri olabilir. Spark onu

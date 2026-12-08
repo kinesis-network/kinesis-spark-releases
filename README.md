@@ -29,7 +29,7 @@ This guide sets it up for your whole cafe at once. You do it one time.
    You should see: **Connected** in Spark. Every PC that starts from this image will appear in this account.
    <details><summary>Can't sign in on this PC?</summary>
 
-   Use a code instead. On any other computer, sign in to your Kinesis account and go to **Provide** > **Fleet** > **Add machines** > **Windows / WSL**. Click the small link **Setting up a diskless venue image (CCBoot and similar)? Get a 1-year venue token**, then **Create venue token**, then the copy button. Get the code to this PC. In Spark, paste it into the **Or paste a token** field under the Portal button, turn on the confirmation switch and click **Continue with this token**. The code works for one year.
+   Use a code instead. On any other computer, sign in to your Kinesis account and go to **Provide** > **Fleet** > **Add machines** > **Windows / WSL**. Click the small link **Setting up a diskless venue image (CCBoot and similar)? Get a 1-year venue token**, then **Create venue token**, then the copy button. Get the code to this PC. In Spark, paste it into the **Or paste a token** field under the Portal button, tick the confirmation box and click **Continue with this token**. The code works for one year.
 
    Make the code in **your own** account, not the account of someone helping you: every PC joins the account the code came from, and that account gets the earnings. After saving the image, never press **Regenerate** on that page: PCs that have not joined yet could no longer join.
    </details>

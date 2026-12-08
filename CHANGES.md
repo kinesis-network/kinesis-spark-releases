@@ -2,6 +2,70 @@
 
 # What's new in Spark
 
+## 0.4.24 (8 December 2026)
+
+### Cafes
+
+- **Cafe detection is tuned from the Spark Console.** Every setting that decides whether a cafe PC is free or in a
+  customer's session (how long Spark waits after the lock screen before starting Linux, what PanCafe's side bar looks
+  like at any screen size, the quiet-lock signs, what counts as a customer at the PC, EveryCafe's log timings) is now
+  part of the venue catalog the console saves, per cafe program and per cafe. A change reaches running PCs within about
+  half an hour, with no new Spark release and no restart. Without a change, every setting keeps the value 0.4.23 used;
+  how Spark reads the windows has changed, as the next two points say.
+- **The cafe's settings from the first seconds after a restart.** A cafe PC that starts from the cafe's image every time
+  (CCBoot, Deep Freeze) used to run for its first minute or more without the cafe's settings, because Spark waited a
+  minute before asking for them; at a cafe using the free PanCafe quiet lock, an empty PC showed "Cafe customer" in that
+  time and could not earn. Spark now asks as soon as it starts, asks again every 10 seconds until the network is up
+  (for up to five minutes), and uses the settings within a few seconds of receiving them.
+- **Watching, not only checking.** Spark now reads the cafe program's windows when Windows says one has changed, instead
+  of every few seconds. A session opening on a quiet-locked PanCafe is seen as soon as PanCafe changes its lock window,
+  if Windows reports that change; this has been tested on a test window of Spark's own, not yet on a real PanCafe, and
+  the once-a-second check below covers it if the report does not come. If Windows refuses the watch, Spark reads every
+  two seconds, as before.
+- **Safety checks under the watching.** While PanCafe's lock screen is up or its quiet lock holds, or Spark cannot see
+  PanCafe's windows at all (a Windows prompt or the Windows lock screen in front), which are the times Spark may be
+  working, Spark still reads all of PanCafe's windows every 5 seconds even when Windows reports no change, as 0.4.23 did,
+  and in the quiet lock it also looks at the lock window's "stay on top" sign every second. So a change Windows does not
+  report is seen within about 5 seconds, and a session that PanCafe marks by changing that sign within about a second,
+  as in 0.4.23. While a customer's session is open there is no 5-second check: Spark reads PanCafe's windows when
+  Windows reports a change (at cafes where Spark reads PanCafe's side bar, a clock there changing can cause a reading up
+  to every 5 seconds), and a change missed there can only keep Spark stopped for longer. CafePlus is read again 2 seconds
+  after its last reading. Kinesis can switch each check off from the Spark Console once the cafes show that the changes
+  always arrive.
+- **Which settings each PC runs** is recorded with every cafe reading, so the console's effect can be confirmed from
+  telemetry.
+- **One node per PC where the PC's hardware id changes at every restart.** On some cafe PCs something rewrites the
+  board's serial number or UUID at every boot, so each restart made a new node, used one venue token use and left an
+  old card on the Portal. At every start a cafe PC now tells Kinesis's server one-way codes of what it can read about
+  itself (its graphics card first, its network cards, its board) and its name, and the server tells it which PC it is,
+  so a PC whose serial number changes keeps one node. Each such PC gets one last new node at its first start on this
+  version and keeps it. A PC whose ids never changed keeps its node exactly as it is, and so does every home PC. A cafe
+  PC whose graphics driver is installed at each start tells the server again once the driver is in. If the server does
+  not answer in time, the PC starts as before. Each PC also reports, once per restart, a one-way
+  code for each of its hardware ids, so Kinesis can see which one changes without the ids themselves ever leaving the
+  PC. The extra nodes such PCs made before this version are grouped back into one PC on Kinesis's side, so each cafe
+  PC is counted once.
+- **Cafe software lines only where they are needed.** For CafePlus, the setup's cafe step now lists the register steps
+  in order: the menu path, which line goes into which box, saving, and what a correct result looks like (a session
+  opened from the register stops Spark within about 20 seconds; a lock starts it again within about a minute).
+  PanCafe and EveryCafe show no lines: Spark reads their screen or log, and they have nowhere to put them. Cafe
+  software Spark does not recognise still gets the lines for a session opening and the PC locking, because without
+  them Spark never stops for customers there.
+- **The venue token's date explained.** Setup now says what the date beside the token means: new PCs can join with
+  this token until then, and PCs that already joined are not affected.
+- **A checkbox for a pasted token.** After pasting a venue token, tick **I confirm this token is a 1-year venue token
+  created in the venue's own account.** **Continue with this token** stays off until it is ticked. It used to be a
+  switch.
+
+### Everyone
+
+- **Hardware-accelerated GPU scheduling (HAGS) is turned on in setup**, at home and in a cafe image, on a PC with an
+  NVIDIA graphics card where it is not on already. It takes effect with the restart setup already asks for to turn on
+  Windows features, or else at the next restart; setup never restarts the PC just for it.
+- **NVIDIA driver 610.62 is no longer warned about.** It was on Spark's list of drivers known to cause trouble, but
+  more than 20 cafe PCs run it without problems, so the list is now empty. Spark 0.4.23 and older still show the
+  warning for it; it can be ignored.
+
 ## 0.4.23 (2 December 2026)
 
 ### Cafes

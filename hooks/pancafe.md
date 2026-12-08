@@ -7,7 +7,7 @@ This is step 2 of the [setup guide](https://github.com/kinesis-network/kinesis-s
 **There is nothing to add in PanCafe.** On each PC, Spark sees PanCafe's own lock screen (seen at every lock and every session open in a test on one TayNet PC, 23 Nov 2026): while it shows, the PC is
 free and Spark works; while a customer's session is open, Spark stops; while PanCafe is not running, Spark stays off.
 
-During the setup (step 5 of the guide) Spark shows a **PanCafe check** screen. It lists two lines as optional: leave them out.
+During the setup (step 5 of the guide) Spark shows a **PanCafe check** screen. It asks for no lines.
 PanCafe has no setting that runs a command when a session opens or the PC locks (checked at TayNet, 23 Nov 2026), so
 there is nowhere to put them, and Spark does not need them: it goes by the lock screen.
 

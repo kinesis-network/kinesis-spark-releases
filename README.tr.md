@@ -29,7 +29,7 @@ Bu rehberle kurulumu bütün kafe için tek seferde yaparsınız. Bir kez yapman
    Görmeniz gereken: Spark'ta **Bağlandı**. Bu imajla açılan her bilgisayar bu hesapta görünecek.
    <details><summary>Bu bilgisayarda giriş yapamıyor musunuz?</summary>
 
-   Bunun yerine bir kod kullanın. Başka bir bilgisayarda Kinesis hesabınıza girin ve **Provide** > **Fleet** > **Add machines** > **Windows / WSL** yolunu izleyin. **Setting up a diskless venue image (CCBoot and similar)? Get a 1-year venue token** yazan küçük bağlantıya, sonra **Create venue token**'a (kod oluştur), sonra kopyalama düğmesine tıklayın. Kodu bu bilgisayara aktarın. Spark'ta kodu Portal düğmesinin altındaki **Ya da token yapıştırın** alanına yapıştırın, onay anahtarını açın ve **Bu token'la devam et**'e tıklayın. Kod bir yıl geçerlidir.
+   Bunun yerine bir kod kullanın. Başka bir bilgisayarda Kinesis hesabınıza girin ve **Provide** > **Fleet** > **Add machines** > **Windows / WSL** yolunu izleyin. **Setting up a diskless venue image (CCBoot and similar)? Get a 1-year venue token** yazan küçük bağlantıya, sonra **Create venue token**'a (kod oluştur), sonra kopyalama düğmesine tıklayın. Kodu bu bilgisayara aktarın. Spark'ta kodu Portal düğmesinin altındaki **Ya da token yapıştırın** alanına yapıştırın, onay kutusunu işaretleyin ve **Bu token'la devam et**'e tıklayın. Kod bir yıl geçerlidir.
 
    Kodu **kendi** hesabınızda oluşturun, size yardım eden birinin hesabında değil: her bilgisayar kodun geldiği hesaba katılır ve kazanç o hesaba gider. İmajı kaydettikten sonra o sayfada asla **Regenerate**'e basmayın: henüz katılmamış bilgisayarlar artık katılamaz.
    </details>

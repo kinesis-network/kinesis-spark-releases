@@ -2,6 +2,75 @@
 
 # Spark'ta yenilikler
 
+## 0.4.24 (8 Aralık 2026)
+
+### Kafeler
+
+- **Kafe algılaması Spark Console'dan ayarlanır.** Bir kafe bilgisayarının boş mu yoksa bir müşterinin oturumunda mı
+  olduğuna karar veren her ayar (kilit ekranından sonra Spark'ın Linux'u başlatmadan önce ne kadar beklediği,
+  PanCafe'nin yan çubuğunun her ekran boyutunda nasıl göründüğü, sessiz kilidin işaretleri, bilgisayar başında müşteri
+  sayılan şeyler, EveryCafe'nin günlük süreleri) artık konsolun kaydettiği mekân kataloğunun parçası; kafe programı
+  başına ve kafe başına. Bir değişiklik çalışan bilgisayarlara yaklaşık yarım saat içinde ulaşır; yeni Spark sürümü ya
+  da yeniden başlatma gerekmez. Değişiklik yapılmadıkça her ayar 0.4.23'te kullanılan değerde kalır; Spark'ın
+  pencereleri nasıl okuduğu ise sonraki iki maddede anlatıldığı gibi değişti.
+- **Yeniden başlatmadan sonraki ilk saniyelerden itibaren kafenin ayarları.** Her açılışta kafenin imajından başlayan
+  bir kafe bilgisayarı (CCBoot, Deep Freeze), Spark bu ayarları istemeden önce bir dakika beklediği için ilk bir dakika
+  ya da daha uzun süre kafenin ayarları olmadan çalışıyordu; ücretsiz PanCafe sessiz kilidini kullanan bir kafede boş
+  bir bilgisayar bu sürede "Cafe customer" gösteriyor ve kazanamıyordu. Spark artık başlar başlamaz soruyor, ağ
+  hazır olana kadar (en çok beş dakika) 10 saniyede bir yeniden soruyor ve ayarları aldıktan birkaç saniye sonra
+  kullanıyor.
+- **Yalnızca kontrol etmek değil, izlemek.** Spark kafe programının pencerelerini artık birkaç saniyede bir değil,
+  Windows bir pencerenin değiştiğini bildirdiğinde okuyor. Sessiz kilitteki bir PanCafe'de açılan oturum, Windows bu
+  değişikliği bildirirse PanCafe kilit penceresini değiştirdiği anda görülür; bu, Spark'ın kendi deneme penceresinde
+  sınandı, henüz gerçek bir PanCafe'de değil, ve bildirim gelmezse aşağıdaki saniyelik kontrol onu yakalar. Windows
+  izlemeye izin vermezse Spark eskisi gibi iki saniyede bir okur.
+- **İzlemenin altında güvenlik kontrolleri.** PanCafe'nin kilit ekranı açıkken, sessiz kilidi sürerken ya da Spark
+  PanCafe'nin pencerelerini hiç göremezken (önde bir Windows sorusu ya da Windows kilit ekranı varken), yani Spark'ın
+  çalışıyor olabileceği zamanlarda Spark, Windows bir değişiklik bildirmese de PanCafe'nin bütün pencerelerini
+  0.4.23'teki gibi 5 saniyede bir okur; sessiz kilitte ayrıca kilit penceresinin "en üstte kal" işaretine saniyede bir
+  bakar. Böylece Windows'un bildirmediği bir değişiklik en geç yaklaşık 5 saniyede, PanCafe'nin bu işareti değiştirerek
+  gösterdiği bir oturum açılışı ise yaklaşık bir saniyede görülür; 0.4.23'teki gibi. Bir müşterinin oturumu açıkken 5
+  saniyelik kontrol yoktur: Spark PanCafe'nin pencerelerini Windows bir değişiklik bildirdiğinde okur (Spark'ın
+  PanCafe'nin yan çubuğunu okuduğu kafelerde oradaki bir saatin değişmesi en çok 5 saniyede bir okumaya yol açabilir);
+  orada gözden kaçan bir değişiklik yalnızca Spark'ın daha uzun süre durmasına yol açabilir. CafePlus da son okumasından 2 saniye sonra yeniden okunur. Kafeler değişikliklerin her zaman geldiğini
+  gösterdiğinde Kinesis bu kontrollerin her birini Spark Console'dan kapatabilir.
+- **Her bilgisayarın hangi ayarlarla çalıştığı** her kafe okumasıyla kaydedilir; konsoldaki bir değişikliğin etkisi
+  telemetriden doğrulanabilir.
+- **Donanım kimliği her yeniden başlatmada değişen bilgisayarlarda bilgisayar başına tek node.** Bazı kafe
+  bilgisayarlarında bir şey her açılışta anakartın seri numarasını ya da UUID'sini değiştiriyor; bu yüzden her yeniden
+  başlatma yeni bir node oluşturuyor, mekân token'ından bir kullanım harcıyor ve Portal'da eski bir kart bırakıyordu.
+  Artık her açılışta kafe bilgisayarı, kendisi hakkında okuyabildiklerinin (önce ekran kartı, sonra ağ kartları ve
+  anakart) tek yönlü kodlarını ve adını Kinesis sunucusuna bildirir; sunucu da ona hangi bilgisayar olduğunu söyler.
+  Böylece seri numarası değişen bir bilgisayar tek node'da kalır. Böyle her bilgisayar bu sürümdeki ilk açılışında son
+  bir kez yeni bir node alır ve onu korur. Kimlikleri hiç değişmeyen bilgisayarlar ve tüm ev bilgisayarları node'larını
+  olduğu gibi korur. Ekran kartı sürücüsü her açılışta kurulan bir kafe bilgisayarı, sürücü kurulunca sunucuya yeniden
+  bildirir. Sunucu zamanında yanıt vermezse bilgisayar eskisi gibi başlar.
+  Her bilgisayar ayrıca her açılışta donanım kimliklerinin her biri için tek yönlü bir kod bildirir; böylece Kinesis,
+  kimliklerin kendisi bilgisayardan hiç çıkmadan hangisinin değiştiğini görebilir. Bu bilgisayarların bu sürümden
+  önce oluşturduğu fazladan node'lar Kinesis tarafında yeniden tek bilgisayarda toplanır; her kafe bilgisayarı bir kez
+  sayılır.
+- **Kafe yazılımı satırları yalnızca gereken yerde.** CafePlus için kurulumun kafe adımı artık kasadaki adımları
+  sırasıyla veriyor: menü yolu, hangi satırın hangi kutuya girdiği, kaydetme ve doğru sonucun neye benzediği (kasadan
+  açılan bir oturum Spark'ı yaklaşık 20 saniye içinde durdurur; kilitleme yaklaşık bir dakika içinde yeniden
+  başlatır). PanCafe ve EveryCafe'de satır gösterilmez: Spark onların ekranını ya da kaydını okur, satırları
+  girecek bir yer de yoktur. Spark'ın tanımadığı kafe yazılımları ise oturum açılışı ve bilgisayarın kilitlenmesi
+  için satırları almaya devam eder; bu satırlar olmadan Spark orada müşteriler için hiç durmaz.
+- **Kafe token'ının tarihi açıklandı.** Kurulum artık token'ın yanındaki tarihin ne anlama geldiğini söylüyor: yeni
+  bilgisayarlar bu token ile o tarihe kadar katılabilir; daha önce katılanlar bu tarihten etkilenmez.
+- **Yapıştırılan token için onay kutusu.** Kafe token'ını yapıştırdıktan sonra **Bu token'ın, kafenin kendi hesabında
+  oluşturulmuş 1 yıllık kafe token'ı olduğunu onaylıyorum.** kutusunu işaretleyin. Kutu işaretlenene kadar **Bu
+  token'la devam et** düğmesi kapalı kalır. Önceden bir açma kapama anahtarıydı.
+
+### Herkes
+
+- **Donanım hızlandırmalı GPU zamanlaması (HAGS) kurulumda açılır**; evde de kafe imajında da, NVIDIA ekran kartı
+  olan ve HAGS'ın henüz açık olmadığı bilgisayarlarda. Kurulumun Windows özelliklerini açmak için zaten istediği
+  yeniden başlatmayla, yoksa bir sonraki yeniden başlatmada devreye girer; kurulum bilgisayarı yalnızca bunun için
+  yeniden başlatmaz.
+- **NVIDIA 610.62 sürücüsü için artık uyarı yok.** Spark'ın sorun çıkardığı bilinen sürücüler listesindeydi, ama
+  20'den fazla kafe bilgisayarı bu sürücüyle sorunsuz çalışıyor; liste artık boş. Spark 0.4.23 ve öncesi bu uyarıyı
+  hâlâ gösterir; dikkate almanız gerekmez.
+
 ## 0.4.23 (2 Aralık 2026)
 
 ### Kafeler
