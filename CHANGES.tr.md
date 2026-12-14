@@ -2,6 +2,16 @@
 
 # Spark'ta yenilikler
 
+## 0.4.26 (14 Aralık 2026)
+
+### Kafeler
+
+- **NetZone NxD: ekran kartı sürücüsü yeniden kuruluyor.** Spark 0.4.25, NxD'nin NVIDIA sürücüsü için yaptığı klasör
+  bağlantısını tanımıyordu (NxD bunu sürücü harfiyle değil, bir disk aygıt yoluyla yazıyor); bu yüzden kurulacak bir şey
+  olmadığını söylüyor ve ekran kartı Spark'ın Linux ortamında kullanılamıyordu. Spark artık bu bağlantıyı NxD'nin `B:`
+  sürücüsüne kadar izliyor ve NVIDIA'nın sürücüsünü tam olarak Windows'un yüklediği klasörden kuruyor; yine yalnızca
+  doğrulanmış müşteri (normal mod) açılışlarında. Bağlantı izlenemezse Spark "gerekmiyor" demek yerine bunu açıkça söyler.
+
 ## 0.4.25 (14 Aralık 2026)
 
 ### Kafeler

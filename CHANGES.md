@@ -2,6 +2,16 @@
 
 # What's new in Spark
 
+## 0.4.26 (14 December 2026)
+
+### Cafes
+
+- **NetZone NxD: the graphics driver is installed again.** Spark 0.4.25 did not recognise the folder link NxD makes for
+  its NVIDIA driver (NxD writes it as a disk device path, not a drive letter), so it said there was nothing to install
+  and the GPU stayed unusable in Spark's Linux environment. Spark now follows that link to NxD's `B:` drive and installs
+  NVIDIA's driver from exactly the folder Windows loaded, still only at confirmed customer (normal-mode) boots. If the
+  link cannot be followed, Spark says so plainly instead of "not needed".
+
 ## 0.4.25 (14 December 2026)
 
 ### Cafes
