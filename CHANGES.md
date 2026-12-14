@@ -2,6 +2,46 @@
 
 # What's new in Spark
 
+## 0.4.25 (14 December 2026)
+
+### Cafes
+
+- **NetZone NxD ("NXT") diskless cafes are supported.** Spark 0.4.24 called a PC that boots from NetZone NxD "a normal
+  PC" on the first page of the diskless venue setup and kept Continue off, because NxD's virtual disk says it is an
+  NVMe disk. Spark now recognises NxD's disk and NxD itself, and reads NxD's own answer for every boot: **super mode**
+  (the image being edited) or **normal mode** (a customer's boot). A PC counts as a customer's PC only when NxD's mode
+  value says normal mode and NxD's own boot steps agree, read twice to be sure; when NxD does not say so clearly, Spark
+  does not start mining on that PC for the boot and reports why, so a super-mode boot never runs as a customer's PC.
+- **The graphics driver on NxD.** NxD gives every PC its NVIDIA driver at each boot, in a form Spark's Linux environment
+  cannot use. As on LingWo CCBoot, Spark installs that driver properly at each customer (normal-mode) boot, once NxD's
+  answer is confirmed, and never in super mode, so the driver never ends up in the image.
+- CCBoot cafes behave exactly as in 0.4.24.
+- **Single cafe PCs can follow the newest Spark.** A cafe PC starts the Spark in the cafe's image at every boot and
+  never updates itself. Kinesis can now name single PCs (for a test at one cafe) that install the newest published
+  Spark service at every boot instead, while the PC is still held at boot, so nothing changes for a customer, and never
+  while the cafe's image is being edited, so the image keeps its own Spark. Kinesis's
+  server only says "follow" or "don't follow": the build is always the published release, signed and checked exactly
+  as on a home PC, never an older one. Every other cafe PC runs the image's Spark as before. Because a cafe PC forgets
+  everything at a restart, a named PC downloads the release (about 12 MB) at each boot. Needs 0.4.25 or later in the
+  cafe's image.
+- **Two cafe PCs that look alike stay two PCs.** When a new PC's identity at a cafe shares its material with an older
+  PC's record there, Kinesis now keeps the two apart and the new PC derives a key of its own, so two PCs never end up
+  as one node. Needs 0.4.25 in the cafe's image.
+- **Kinesis keeps each organization's venue secret.** A fresh cafe setup now restores the organization's venue secret
+  from Kinesis (or makes one and hands it to Kinesis to keep), so a rebuilt image gives its PCs the nodes they already
+  had instead of new ones. When Kinesis cannot be asked or refuses the token, setup stops and says why, and changes
+  nothing. An update of an image already set up only restores, never makes a new secret.
+
+### Everyone
+
+- **Setup passes on the managers chosen in the Portal.** When the Portal's install command or link names who manages
+  the PC, Spark gives that list to the engine when it registers the PC. In a cafe the list comes only from the
+  Portal's link.
+- **GPU tuning is built in, and off.** This release carries GPU clock and power tuning that Kinesis turns on only for
+  PCs it names for a test; on every other PC it does nothing and never touches the graphics card's settings. A single
+  test PC named on its own can also be turned on in a cafe whose program does not report customer sessions, once its
+  boot has settled; whole cafes and the fleet keep the strict rule.
+
 ## 0.4.24 (8 December 2026)
 
 ### Cafes

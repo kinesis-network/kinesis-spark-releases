@@ -2,6 +2,51 @@
 
 # Spark'ta yenilikler
 
+## 0.4.25 (14 Aralık 2026)
+
+### Kafeler
+
+- **NetZone NxD ("NXT") disksiz kafeler destekleniyor.** Spark 0.4.24, NetZone NxD ile açılan bir bilgisayara disksiz
+  kafe kurulumunun ilk sayfasında "normal bir bilgisayar" diyor ve Devam'ı kapalı tutuyordu, çünkü NxD'nin sanal diski
+  kendini NVMe disk olarak gösteriyor. Spark artık NxD'nin diskini ve NxD'nin kendisini tanıyor ve her açılışta NxD'nin
+  kendi yanıtını okuyor: **süper mod** (imaj düzenleniyor) ya da **normal mod** (bir müşterinin açılışı). Bir
+  bilgisayar yalnızca NxD'nin mod değeri normal mod dediğinde ve NxD'nin kendi açılış adımları da bunu doğruladığında
+  müşteri bilgisayarı sayılır (emin olmak için iki kez okunur); NxD bunu açıkça söylemediğinde Spark o açılışta o
+  bilgisayarda madenciliği başlatmaz ve nedenini bildirir. Böylece süper moddaki bir açılış asla müşteri bilgisayarı gibi
+  çalışmaz.
+- **NxD'de ekran kartı sürücüsü.** NxD her bilgisayara NVIDIA sürücüsünü her açılışta, Spark'ın Linux ortamının
+  kullanamayacağı bir biçimde verir. LingWo CCBoot'ta olduğu gibi Spark bu sürücüyü her müşteri (normal mod) açılışında,
+  NxD'nin yanıtı doğrulandıktan sonra düzgünce kurar; süper modda asla kurmaz, böylece sürücü hiçbir zaman imaja girmez.
+- CCBoot kullanan kafeler 0.4.24'teki gibi çalışır.
+- **Tek tek kafe bilgisayarları en yeni Spark'ı izleyebilir.** Bir kafe bilgisayarı her açılışta kafenin imajındaki
+  Spark'ı başlatır ve kendini hiç güncellemez. Kinesis artık tek tek bilgisayarları (bir kafedeki bir deneme için)
+  seçebilir; seçilen bilgisayar bunun yerine her açılışta yayımlanmış en yeni Spark hizmetini, bilgisayar daha açılış
+  beklemesindeyken kurar, böylece müşteri için hiçbir şey değişmez; kafenin imajı düzenlenirken asla kurmaz, böylece imaj
+  kendi Spark'ını korur. Kinesis'in sunucusu yalnızca "izle" ya da "izleme"
+  der: kurulan her zaman yayımlanmış sürümdür, ev bilgisayarındakiyle aynı biçimde imzalı ve denetlenmiştir, asla daha
+  eski bir sürüm değildir. Diğer bütün kafe bilgisayarları imajdaki Spark'ı eskisi gibi çalıştırır. Bir kafe bilgisayarı
+  yeniden başlatıldığında her şeyi unuttuğu için seçilen bilgisayar sürümü (yaklaşık 12 MB) her açılışta indirir.
+  Kafenin imajında 0.4.25 veya sonrası gerekir.
+- **Birbirine benzeyen iki kafe bilgisayarı iki bilgisayar olarak kalır.** Bir kafedeki yeni bir bilgisayarın kimliği
+  oradaki daha eski bir bilgisayarın kaydıyla aynı bilgileri paylaştığında Kinesis artık ikisini ayrı tutar ve yeni
+  bilgisayar kendi anahtarını türetir; böylece iki bilgisayar hiçbir zaman tek bir node olmaz. Kafenin imajında 0.4.25
+  gerekir.
+- **Kinesis her kuruluşun kafe gizli anahtarını saklar.** Sıfırdan bir kafe kurulumu artık kuruluşun kafe gizli
+  anahtarını Kinesis'ten geri yükler (ya da bir anahtar oluşturup saklaması için Kinesis'e verir); böylece yeniden
+  kurulan bir imaj bilgisayarlarına yeni node'lar değil, zaten sahip oldukları node'ları verir. Kinesis'e
+  ulaşılamadığında ya da token reddedildiğinde kurulum durur, nedenini söyler ve hiçbir şeyi değiştirmez. Zaten kurulu
+  bir imajın güncellemesi yalnızca geri yükler, hiçbir zaman yeni anahtar oluşturmaz.
+
+### Herkes
+
+- **Kurulum Portal'da seçilen yöneticileri iletir.** Portal'ın kurulum komutu ya da bağlantısı bilgisayarı kimin
+  yöneteceğini belirttiğinde Spark bu listeyi bilgisayarı kaydederken motora verir. Kafede liste yalnızca Portal'ın
+  bağlantısından gelir.
+- **GPU ayarı yerleşik ve kapalı.** Bu sürüm, Kinesis'in yalnızca deneme için seçtiği bilgisayarlarda açtığı GPU saat
+  ve güç ayarını içerir; diğer bütün bilgisayarlarda hiçbir şey yapmaz ve ekran kartının ayarlarına hiç dokunmaz. Tek
+  başına seçilen bir deneme bilgisayarı, programı müşteri oturumlarını bildirmeyen bir kafede de, açılışı oturduktan
+  sonra açılabilir; bütün kafeler ve filonun geri kalanı katı kuralı korur.
+
 ## 0.4.24 (8 Aralık 2026)
 
 ### Kafeler
