@@ -2,6 +2,34 @@
 
 # Spark'ta yenilikler
 
+## 0.4.27 (16 Aralık 2026)
+
+### Kafeler
+
+- **NetZone NxD: sürücü klasörü bağlantısı doğru okunuyor.** 0.4.26 NxD'nin sürücü klasörü bağlantısını
+  hâlâ izleyemiyordu: Windows programlarının bu tür bağlantıları okuduğu standart yol NxD'nin yolunun başını kesiyordu;
+  bu yüzden Spark "bağlantı izlenemedi" dedi. Spark artık bağlantıyı Windows'un sakladığı haliyle okuyor; bu, aynı
+  türden gerçek bir bağlantı üzerinde denendi. Hem açılış görevinde hem de kafe kurulumu / doctor'da.
+- **NetZone NxD: sürücüyü NxD verdiğinde başarısız bir kurulum yerine dürüst bir durum.** Bazı NxD imajları NVIDIA
+  sürücüsünü bu bağlantı üzerinden NxD'nin kendi `B:` sürücüsünden alır. O klasör, Windows'un kurulum yapamadığı
+  kırpılmış bir kopya ve Spark bu sürücüyü Linux ortamına vermenin kanıtlanmış bir yolunu henüz bulmadı. Bulana kadar bu
+  bilgisayarlar yalnızca CPU ile çalışır ve bunu açıkça söyler ("Linux'ta henüz kullanılamıyor"); Spark hiçbir şey kurmaz
+  ve bunu kaybolmuş bir GPU saymaz, bu yüzden bu bilgisayarları bunun için asla yeniden başlatmaz. NVIDIA sürücüsü imajda
+  normal yoldan kurulu olan NxD imajları etkilenmez: orada Spark'ın bir şey kurmasına gerek yoktur (`DRV_NOT_NEEDED`) ve
+  GPU, 0.4.26'daki gibi Linux'ta çalışır.
+- **CCBoot: Spark açılış türünü okuyamadığında imaj güncellemesi artık sonsuza dek beklemiyor.** CCBoot günlüğünün
+  Spark'a açılış hakkında bilgi vermediği bir kafede teknisyenin kendi oturumu müşteri oturumu sayılıyordu; Spark Linux
+  ortamını okumuyor ve **Bu imajı güncelle** "Linux ortamı" satırında sonu gelmeden bekliyordu. Güncelleme artık ortamı
+  okuyup devam ediyor. Bir güncellemeyi geçirmek için imajdaki Spark'ı asla kaldırmayın: kaldırma işlemi Linux ortamını
+  siler. Yeni sürümü eskisinin üzerine kurun.
+- **CCBoot: güncelleme, teknisyenin kendi kafe oturumu açıkken orada Linux ortamını da kuruyor.** Düzenleme açılışının
+  doğrulanamadığı yerde, Linux ortamının kurulması gerektiğinde (yeni bir imaj ya da Linux ortamı bir kaldırmayla silinmiş
+  bir imaj) düzenleme bilgisayarında açık olan kafe oturumu hâlâ müşteri oturumu sayılıyordu ve kurulum "dolu" satırında
+  bekliyordu. Artık kafe kurulumu bu açılışta çalışırken Spark, Linux ortamını yalnızca bu kurulum için açık tutar;
+  bilgisayar yine de iş almaz ve kurulum biter bitmez (çökerse yaklaşık 80 saniye içinde) dolu kuralı yeniden geçerli
+  olur. Müşteri bilgisayarları ve önceki bir açılıştan kalanlar bugünkü gibi davranır. Kurulum yine de beklediğinde ekran
+  kafe oturumunun açık olduğunu ve bilgisayarı kafe programından kilitlemenin kurulumu sürdürdüğünü söyler.
+
 ## 0.4.26 (14 Aralık 2026)
 
 ### Kafeler

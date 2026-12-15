@@ -2,6 +2,33 @@
 
 # What's new in Spark
 
+## 0.4.27 (16 December 2026)
+
+### Cafes
+
+- **NetZone NxD: the driver folder link is read correctly.** 0.4.26 still could not follow NxD's driver folder link:
+  the standard way Windows programs read such a link cut the start off NxD's path, so Spark reported "link not followed".
+  Spark now reads the link exactly as Windows stores it, checked on a real link of the same kind, in the boot task and in
+  venue setup / doctor.
+- **NetZone NxD: an honest status instead of a failing install, where NxD supplies the driver.** Some NxD images get
+  the NVIDIA driver from NxD's own `B:` drive through that link. That folder is a trimmed copy Windows cannot install
+  from, and Spark has not yet found a proven way to give that driver to its Linux environment. Until it has, those PCs
+  work CPU-only and say so plainly ("not usable in Linux yet"); Spark installs nothing and does not treat this as a lost
+  GPU, so it never restarts these PCs for it. NxD images that carry the NVIDIA driver installed the normal way are not
+  affected: there Spark needs to install nothing (`DRV_NOT_NEEDED`) and the GPU works in Linux, as in 0.4.26.
+- **CCBoot: an image update no longer waits forever where Spark cannot read the boot type.** At a cafe whose CCBoot log
+  gives Spark no answer about the boot, the technician's own session counted as a customer's, Spark did not read its
+  Linux environment, and **Update this image** waited on "Linux environment" without end. The update now reads it and
+  goes on. Never uninstall Spark in the image to get an update through: the uninstall removes the Linux environment.
+  Install the new version over the old one.
+- **CCBoot: the update also builds a Linux environment there, under the technician's own cafe session.** Where the edit
+  boot cannot be confirmed, the cafe session open on the edit PC still counted as a customer's when the Linux environment
+  had to be set up (a new image, or one whose Linux environment an uninstall removed), so setup waited at "occupied".
+  Now, while venue setup itself runs in this boot, Spark keeps the Linux environment up for that setup only; the PC still
+  takes no work, and as soon as setup ends (within about 80 seconds if it crashes) the occupancy applies again. Customer
+  PCs and leftovers from an earlier boot keep today's behaviour. When setup does wait, the screen says the cafe session
+  is open and that locking the PC in the cafe software lets setup continue.
+
 ## 0.4.26 (14 December 2026)
 
 ### Cafes
