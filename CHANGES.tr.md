@@ -2,6 +2,18 @@
 
 # Spark'ta yenilikler
 
+## 0.4.28 (17 Aralık 2026)
+
+### Kafeler
+
+- **TayNet: Spark yeni CCBoot istemcisinin günlüğünü yeniden okuyor; müşteri açılışları doğrulanıyor, düzenleme
+  açılışları reddediliyor.** TayNet'in CCBoot istemcisi 28 Kasım 2026'dan beri günlüğünü yeni bir biçimde yazıyor ve
+  Spark onda hiç açılış bulamıyordu. Spark artık hem eski hem yeni biçimi okuyor.
+- **Yalnızca iç değişiklik.** Kafe bilgisayarları artık daha önce Spark'ın telemetri sunucusundan aldıkları bir ayarı
+  Kinesis portalından istiyor. Bilgisayarlarda hiçbir şey değişmiyor: Kinesis bir test için açmadıkça ayar kapalı kalır.
+- **İmaj düzenlenirken asla.** Bu ayar kafe imajı düzenlenirken hiç devreye girmez ve Spark kaydedilen imajda ona ait
+  hiçbir dosya bırakmaz.
+
 ## 0.4.27 (16 Aralık 2026)
 
 ### Kafeler

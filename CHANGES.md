@@ -2,6 +2,18 @@
 
 # What's new in Spark
 
+## 0.4.28 (17 December 2026)
+
+### Cafes
+
+- **TayNet: Spark reads the new CCBoot client's log again, so customer boots are confirmed and edit boots refused.**
+  Since 28 Nov 2026 TayNet's CCBoot client writes its log in a new format, and Spark found no boot in it. Spark now
+  reads both the old and the new format.
+- **Internal change only.** Cafe PCs now ask Kinesis's portal for a setting they used to receive from Spark's telemetry
+  server. Nothing changes on the PCs: the setting stays switched off unless Kinesis switches it on for a test.
+- **Never during an image edit.** That setting never acts while the cafe image is being edited, and Spark leaves none
+  of its files in a saved image.
+
 ## 0.4.27 (16 December 2026)
 
 ### Cafes
