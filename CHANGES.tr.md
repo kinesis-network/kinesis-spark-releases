@@ -2,6 +2,66 @@
 
 # Spark'ta yenilikler
 
+## 0.5.2 (24 Aralık 2026)
+
+### Kafeler
+
+- **Spark önce sunucuya kurulur.** Kurulum dosyasını sunucuda çalıştırır, hesabınızı bağlar ve bilgisayarlarınızın
+  oyunları açtığı diski seçersiniz. Sonra tek bir bilgisayarı süper modda kurup imajı kaydedersiniz. Hesap bağlantısını
+  bilgisayarlara sunucu iletir.
+- **Her bilgisayar için tek kurulum dosyası.** Sunucu, süper moddaki bilgisayar ve kendi Windows'u olan bilgisayar aynı
+  dosyayı kullanır. Spark'ın ilk ekranı **Spark'ı nereye kuruyorsunuz?** diye sorar ve bu bilgisayarda ne bulduğunu
+  gösterir.
+- **Telefonunuzla bağlanın.** Ekrandaki QR kodunu okutun, oturum açın ve **Bağlan**'a tıklayın. Hesabın sahibi yanınızda
+  değilse **Bağlantıyı kopyala**'ya tıklayıp bağlantıyı ona gönderin.
+- **Kafe bilgisayarında çok daha az iş.** Sunucu **Kinesis\Spark Setup** dosyasını oyun diskine koyar; indirecek ya da
+  taşıyacak bir şey kalmaz. Uzun kurulumun yerini üç kısa ekran aldı ve sunucuda seçtiğiniz disk seçili gelir.
+- **Spark, imaja dokunmadan güncellenir.** Sunucu her yeni sürümü indirir, önce kendisi dener ve oyun diskine koyar.
+  Bilgisayarlarınız onu bir sonraki yeniden başlatmada alır.
+- **Spark'ın Linux bölümü de oyun diskinden gelir.** Onun güncellemeleri de artık sunucudan gelir; bunlar için imajı
+  yeniden kaydetmezsiniz. Oyun diskindekini kullanamayan bir bilgisayar için imajda bir kopyası durur.
+- **Spark zaten var mı? Üzerine kurun.** Asla önce kaldırmayın. Yeni kurulum dosyasını sunucuda, sonra süper moddaki tek
+  bir bilgisayarda çalıştırın; bilgisayarlarınız hesabınızdaki yerini korur. Kurulum, önceki sürümlerin imajda bıraktığı
+  eski dosyaları da temizler. Siz bunu yapana kadar bilgisayarlarınız eskisi gibi çalışır.
+- **Ne zaman kaydedeceğiniz belli.** **İmajı kaydedin** kutusu, disksiz sisteminize göre yapılacaklarla birlikte yalnızca
+  imaj hazır olunca çıkar. Ondan önce Spark henüz kaydetmemenizi söyler.
+- **Kurulum sırasında yeniden başlatma.** Windows'un yeniden başlatılması gerektiğinde Spark, kafe programınızın
+  açılmasını bekler, sonra kendiliğinden açılıp devam eder. Yeniden başlatmak sorunu çözmüyorsa bir daha istemek yerine
+  bunu söyler.
+
+### Ev bilgisayarları
+
+- **Telefonunuzla bağlanın:** QR kodunu okutun ya da eskisi gibi sayfayı bilgisayarda açın.
+
+### Herkes
+
+- **Spark kendiliğinden açılır:** kurulum bitince ayrıca açmanız gerekmez.
+- **Çökme bildirimleri.** Spark penceresi çökerse, düzeltebilmemiz için Kinesis'e hatayla ilgili kısa bir bilgi gider.
+  Kullanıcı adınız, token'lar, e-posta adresleri ve klasör adlarınız önce çıkarılır.
+
+## 0.5.1 (23 Aralık 2026)
+
+Spark'ın arka plandaki hizmeti için küçük bir güncelleme. Kurulum dosyası 0.5.0 olarak kaldı.
+
+### Kafeler
+
+- **Kafe sunucusunda yanlış uyarı yok.** Sunucudaki Spark durumu, aslında yerinde olan bir Windows görevini eksik
+  gösterebiliyordu.
+
+## 0.5.0 (19 Aralık 2026)
+
+### Kafeler
+
+- **Kafe sunucusunda Spark'ın ilk sürümü.** Sunucu yeni Spark sürümlerini indirir, bilgisayarlarınız da onları ortak bir
+  diskten başlatır; böylece güncelleme için imajı değiştirmek gerekmez. Ortak diski kullanamayan bilgisayar, imajdaki
+  Spark'ı başlatır. Bunu kurmayan kafelerde hiçbir şey değişmez.
+- **CCBoot (NetCafem): doğru ekran kartı sürücüsü.** Spark bazı bilgisayarlarda sürücü paketinin yanlış bölümünü
+  seçebiliyordu ve ekran kartı kullanılamıyordu. Artık bilgisayardaki karta ait bölümü kuruyor.
+- **Açılışta daha az kopyalama.** Spark yalnızca bilgisayardaki kartın gerektirdiği sürücü dosyalarını, her açılışta bir
+  kez kopyalar.
+- **Kurulum, Spark'ın kendi yüklemesini bekler.** Spark tam yüklenmediyse kurulum bunu söyler ve hiçbir adımı başlatmaz.
+  Windows başka bir yüklemeyle meşgulse kurulum onun bitmesini bekler.
+
 ## 0.4.28 (17 Aralık 2026)
 
 ### Kafeler

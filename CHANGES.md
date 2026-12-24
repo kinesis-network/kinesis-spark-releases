@@ -2,6 +2,64 @@
 
 # What's new in Spark
 
+## 0.5.2 (24 December 2026)
+
+### Cafes
+
+- **Set up Spark on your server first.** You run the installer on the server, connect your account and choose the disk
+  your PCs open their games from. Then you set up one PC in super mode and save the image. The server passes the
+  connection to your account on to the PCs.
+- **One installer for every PC.** The server, the PC in super mode and a PC with its own Windows use the same file.
+  Spark's first screen asks **Where are you installing Spark?** and shows what it found on this PC.
+- **Connect with your phone.** Scan the QR code on the screen, sign in and click **Connect**. If the account belongs to
+  someone who is not there, click **Copy link** and send it to them.
+- **Much less to do on the café PC.** The server puts **Kinesis\Spark Setup** on the game disk, so there is nothing to
+  download or copy over. Three short screens replace the long setup, and the disk you chose on the server is already
+  selected.
+- **Spark updates without changing the image.** The server downloads each new version, tries it itself and puts it on
+  the game disk. Your PCs take it at their next restart.
+- **Spark's Linux part comes from the game disk too.** Its updates now arrive through the server as well, so you do not
+  save the image again for them. The image keeps its own copy for a PC that can't use the one on the game disk.
+- **Already have Spark? Install over it.** Never uninstall first. Run the new installer on the server, then on one PC in
+  super mode, and your PCs keep their places in your account. Setup also removes old files that earlier versions left in
+  the image. Until you do this, your PCs go on as before.
+- **A clear moment to save.** **Save the image** appears only when the image is ready, with the steps for your diskless
+  system. Before that, Spark says not to save yet.
+- **Restarts during setup.** When Windows needs a restart, Spark waits for your cafe program to start, then opens by
+  itself and goes on. If a restart can't solve the problem, Spark says so instead of asking for another one.
+
+### Home PCs
+
+- **Connect with your phone** by scanning a QR code, or open the page on the PC as before.
+
+### Everyone
+
+- **Spark opens by itself** when the installer is done.
+- **Crash reports.** If Spark's window crashes, Kinesis receives a short report about the error, so we can fix it. Your
+  user name, tokens, email addresses and folder names are taken out first.
+
+## 0.5.1 (23 December 2026)
+
+A small update of Spark's background service. The installer stayed at 0.5.0.
+
+### Cafes
+
+- **No false warning on a cafe's server.** Spark's status on the server could report a missing Windows task that was
+  in fact there.
+
+## 0.5.0 (19 December 2026)
+
+### Cafes
+
+- **First version of Spark on the cafe's server.** The server downloads new Spark versions and your PCs start them from
+  a shared disk, so an update needs no change to the image. If a PC can't use the shared disk, it starts the Spark in the
+  image. Nothing changes in a cafe that has not set this up.
+- **CCBoot (NetCafem): the right graphics driver.** Spark could pick the wrong part of the driver package on some PCs,
+  and their graphics card could not be used. It now installs the part made for the card in the PC.
+- **Less copying at startup.** Spark copies only the driver files the PC's card needs, once per start.
+- **Setup waits for Spark's own installation.** If Spark is not completely installed, setup says so and starts nothing.
+  If Windows is busy with another installation, setup waits for it.
+
 ## 0.4.28 (17 December 2026)
 
 ### Cafes

@@ -6,37 +6,70 @@ Kinesis, kafenizdeki bilgisayarların ekran kartlarını, işlem gücüne ihtiya
 
 Bilgisayarlarınızın ne kadar kazanabileceğini merak ediyor musunuz? [GPU kazanç hesaplayıcısını](https://kinesis.network/grid/join/gpu-calculator) deneyin.
 
-Bu rehberle kurulumu bütün kafe için tek seferde yaparsınız. Bir kez yapmanız yeterli.
+Bu rehberle Spark'ı bütün kafeye kurarsınız: önce sunucuya, sonra tek bir bilgisayara. Bunu bir kez yaparsınız. Sonrasında Spark sunucu üzerinden kendini günceller.
+
+* Kafenizde Spark zaten var mı? Önce [Spark'ı zaten kullanan kafeler](#sparkı-zaten-kullanan-kafeler) bölümünü okuyun.
+* Sunucunuz yok mu ya da tek bir bilgisayara mı kuracaksınız? [Kendi Windows'u olan bilgisayar](#kendi-windowsu-olan-bilgisayar) bölümüne bakın.
 
 ## Başlamadan önce
 
-* Yaklaşık 30 dakikanızı ayırın. Üzerinde çalışacağınız bilgisayarın internet bağlantısı olduğundan emin olun.
-* Windows imajları açma, düzenleme, kaydetme ve sistemdeki bilgisayarlara dağıtma yetkiniz olduğundan emin olun.
-* Bilgisayarlarınızın sunucudan, ortak bir Windows imajıyla açıldığından emin olun (CCBoot gibi disksiz bir sistem). Bilgisayarlarınızın kendi diski varsa 4. adımdaki kurulum dosyasını her bilgisayarda çalıştırıp **Kendi diski olan bir bilgisayar** altındaki **Bu bilgisayarı kur**'a tıklamanız yeterli.
-* Kasa bilgisayarınızda desteklenen bir kafe yazılımı olduğundan emin olun: [aşağıdaki listeye](#desteklenen-kafe-yazılımları) bakın.
-* Disksiz sisteminiz LingWo/NetKafem CCBoot değilse (örneğin orijinal CCBoot), imajda çalışan bir NVIDIA sürücüsü olduğundan emin olun: Spark imajın sürücüsünü kullanır ve orada hiçbir zaman sürücü kurmaz. Ekran kartı bu sürücünün kapsamadığı bir bilgisayar ekran kartı olmadan çalışır ve Kinesis bunu `DRV_IMAGE_NO_DRIVER` olarak görür.
+* **Disksiz sistem.** Bilgisayarlarınız sunucudan, ortak bir Windows imajıyla açılıyor (CCBoot gibi) ve oyunları sunucudaki bir diskten çalıştırıyor. Bu rehberde o diske **oyun diski** diyoruz.
+* **Sunucu.** Sunucunun Windows'una yönetici olarak girebiliyorsunuz ve sunucunun interneti var. Oyun diskinde en az 15 GB, C: sürücüsünde en az 1 GB boş yer gerekir.
+* **İmaj.** Bir bilgisayarı süper modda açabiliyor, imajı kaydedip bilgisayarlara dağıtabiliyorsunuz. İmajda, güncellemeleri yüklenmiş Windows 11 22H2 ya da daha yeni bir sürüm olmalı.
+* **Bilgisayarlar.** Her bilgisayarın BIOS'unda sanallaştırma açık (AMD'de SVM, Intel'de VT-x).
+* **Ekran kartı sürücüsü.** Disksiz sisteminiz ekran kartı sürücüsünü bilgisayarlara kendisi vermiyorsa (örneğin orijinal CCBoot), imajda çalışan bir NVIDIA sürücüsü olmalı. Bu sürücünün desteklemediği bir ekran kartı varsa o bilgisayar ekran kartı olmadan çalışır.
+* **Kafe yazılımınız.** [Aşağıdaki listeye](#desteklenen-kafe-yazılımları) bakın.
+
+**Süper mod**, imajı değiştirip kaydedebildiğiniz moddur. CCBoot'taki adı **Super Client**'tır.
+
+Spark'ın ekranları Türkçe ve İngilizcedir. İlk açılışta İngilizce gelir; sağ üstteki **TR** düğmesiyle Türkçeye geçin.
 
 ## Adım adım
 
-1. **Kinesis hesabınızı açın.** [portal.kinesis.network/signup](https://portal.kinesis.network/signup) adresine gidin ve kafenin kendi e-postasıyla kaydolun. Bu site sizin Kinesis hesabınızdır; bilgisayarlarınızı ve kazancınızı burada görürsünüz. Site İngilizcedir. Menüde **Provide**'a (sağlayıcı bölümü) tıklayın, şartları okuyun, kutuyu işaretleyin ve **Agree & start providing**'e tıklayın.
-2. **Kafe yazılımınızı ayarlayın.** [Aşağıdaki listeden](#desteklenen-kafe-yazılımları) kendi yazılımınızın sayfasını izleyin. CafePlus'ta kasa bilgisayarında iki satır eklersiniz; böylece yazılım, müşteri oturduğunda ve kalktığında Spark'a haber verir. PanCafe'de eklenecek bir şey yoktur: Spark her bilgisayarda PanCafe'nin kilit ekranını kendisi görür (bir PanCafe kafesinde her kilitlemede ve her oturum açılışında görüldü, 23 Kasım 2026).
-3. **İmajı düzenlemeye açın.** Bir bilgisayarı disksiz sisteminizin düzenleme modunda, yazma koruması kapalı olarak açın (CCBoot'ta **Super Client** olarak açın; diğer disksiz sistemlerde de başka adla aynı mod vardır). Windows'a giriş yapın. Bundan sonraki her şey bu bilgisayarda yapılır.
-4. **Kurulum dosyasını indirip çalıştırın.** [Son sürüm sayfasını](https://github.com/kinesis-network/kinesis-spark-releases/releases/latest) açın, `spark-ui_windows_x64_v….exe` dosyasını indirip çalıştırın. (Aynı dosya Kinesis hesabınızda da var: **Provide** > **Fleet** > **Add machines** > **Windows / WSL** > **Download Dynamo Spark**.) Sonda **Launch**'a (başlat) tıklayın.
-   Görmeniz gereken: Spark penceresi açılır.
-5. **Disksiz kurulumu seçin.** Spark'ın ilk ekranı bu bilgisayarın türünü sorar; ekran ilk açılışta İngilizcedir, yanındaki **TR** düğmesiyle Türkçeye geçebilirsiniz. **Disksiz bir bilgisayar (CCBoot)** altındaki **Disksiz bilgisayarı kur**'a tıklayın. (CCBoot'ta Spark bu sayfayı kendisi de açabilir.) Sayfayı okuyun, **Kafe kurulumuna devam et**'e tıklayın ve Windows'un sorusuna evet deyin. Sonra her ekranda çıkan düğmeye tıklayın. Windows yeniden başlatmak isterse sorun yok: Spark kaldığı yerden açılır.
-   Görmeniz gereken: **Kurulum** yazan kafe kurulumu. (Bu imajda Spark zaten varsa **Güncelleme** yazar.)
-6. **Hesabınızı bağlayın.** **Kinesis'e bağlan** ekranında **Portal üzerinden bağlan**'a tıklayın. Tarayıcıda Kinesis hesabınız açılır: giriş yapın ve **Authorize for this image**'a (bu imaja izin ver) tıklayın.
-   Görmeniz gereken: Spark'ta **Bağlandı**. Bu imajla açılan her bilgisayar bu hesapta görünecek.
-   <details><summary>Bu bilgisayarda giriş yapamıyor musunuz?</summary>
+### Sunucuda
 
-   Bunun yerine bir kod kullanın. Başka bir bilgisayarda Kinesis hesabınıza girin ve **Provide** > **Fleet** > **Add machines** > **Windows / WSL** yolunu izleyin. **Setting up a diskless venue image (CCBoot and similar)? Get a 1-year venue token** yazan küçük bağlantıya, sonra **Create venue token**'a (kod oluştur), sonra kopyalama düğmesine tıklayın. Kodu bu bilgisayara aktarın. Spark'ta kodu Portal düğmesinin altındaki **Ya da token yapıştırın** alanına yapıştırın, onay kutusunu işaretleyin ve **Bu token'la devam et**'e tıklayın. Kod bir yıl geçerlidir.
+1. **Kinesis hesabınızı hazırlayın.** Size gönderdiğimiz davet bağlantısını açın, kafenin kendi e-postasıyla kaydolun ya da oturum açın. Davetiniz yoksa **support@kinesis.network** adresine yazın. Bilgisayarlarınızı ve kazancınızı bu sitede, [portal.kinesis.network](https://portal.kinesis.network) adresinde görürsünüz. Menüde **Sağla**'ya (İngilizcesi **Provide**) tıklayın, şartları okuyun, kutuyu işaretleyin ve **Kabul et ve sağlamaya başla**'ya tıklayın.
+2. **Kafe yazılımınızı ayarlayın.** [Aşağıdaki listeden](#desteklenen-kafe-yazılımları) kendi yazılımınızın sayfasını izleyin. CafePlus'ta kasa bilgisayarına iki satır eklersiniz; böylece CafePlus, müşteri oturduğunda ve kalktığında Spark'a haber verir. PanCafe ve EveryCafe'de eklenecek bir şey yoktur.
+3. **Spark'ı sunucuya kurun.** Sunucuda **https://portal.kinesis.network/spark-latest-installer** adresini açın; en yeni kurulum dosyası iner. Dosyayı çalıştırın, lisansı kabul edin, **Install**'a (kur) tıklayın ve Windows onay isteyince evet deyin. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa **Ek bilgi**'ye tıklayın, yayımcının Kinesis Network Inc. olduğunu kontrol edin ve **Yine de çalıştır**'a tıklayın.
+   Görmeniz gereken: Spark kendiliğinden açılır ve **Spark'ı nereye kuruyorsunuz?** diye sorar. (Açılmazsa kurulum penceresinde **Launch**'a (başlat) tıklayın.)
+4. **Kafe sunucusu'nu seçin ve hesabınızı bağlayın.** Büyük seçenek olan **Kafe sunucusu**'nda **Devam**'a tıklayın. Büyük seçenek başka biriyse önce **Kafe sunucusu**'na tıklayın. Spark bir QR kodu gösterir: telefonunuzla okutun. Telefonunuz yanınızda değilse ekrandaki adrese gidip kodu yazın ya da **Bu bilgisayarda aç**'a tıklayın. Oturum açın, sayfadaki kodla Spark'taki kodun aynı olduğunu kontrol edin ve **Bağlan**'a tıklayın.
+   Görmeniz gereken: Spark kendiliğinden sonraki ekrana geçer.
+   <details><summary>Hesabın sahibi yanınızda değil mi?</summary>
 
-   Kodu **kendi** hesabınızda oluşturun, size yardım eden birinin hesabında değil: her bilgisayar kodun geldiği hesaba katılır ve kazanç o hesaba gider. İmajı kaydettikten sonra o sayfada asla **Regenerate**'e basmayın: henüz katılmamış bilgisayarlar artık katılamaz.
+   **Bağlantıyı kopyala**'ya tıklayıp bağlantıyı ona gönderin. Nerede olursa olsun onaylayabilir. Bu arada Spark'ı kapatabilirsiniz; yeniden açtığınızda bu adımdan devam eder.
+
+   Size yardım eden birinin hesabını değil, kafenin **kendi** hesabını bağlayın: her bilgisayar burada bağladığınız hesaba katılır ve kazanç o hesaba gider.
    </details>
-7. **Bitirip kaydedin.** Kalan ekranları geçin. Son ekranda **Bitir**'e tıklayın. Spark **Kurulum tamamlandı** dediğinde imajı disksiz sisteminizde her zamanki gibi kaydedin (CCBoot: bu bilgisayarın imajını Super Client olarak kaydedin) ve yazma korumasını yeniden açın.
-8. **Çalıştığını kontrol edin.** Bir kafe bilgisayarını her zamanki gibi açın. Birkaç dakika içinde Kinesis hesabınızda **Provide** > **Fleet** altında görünür. Kasadan o bilgisayara müşteri oturumu açın: Spark yaklaşık 20 saniyede durur. Yeniden kilitleyin: Spark yaklaşık bir dakikada işe döner.
+   <details><summary>Bu şekilde bağlanamıyor musunuz?</summary>
 
-Bu kadar. İleride güncellemek için 3. ve 4. adımları tekrarlayın: Spark kendiliğinden **Bu kafe imajını güncelle** ekranıyla açılır ve her bilgisayar hesabınızdaki yerini korur.
+   Bunun yerine token kullanın. Herhangi bir bilgisayarda Kinesis hesabınıza girin ve **Sağla** > **Filo** > **Makine ekle** > **Windows** yolunu izleyin. **Zaten kurulu mu? Hazırlama token'ı alın** yazan küçük bağlantıya, sonra **Diskless mekân için token**'a, sonra **Devam**'a, sonra **Mekân token'ı oluştur**'a tıklayın ve token'ı kopyalayın. (Site İngilizceyse aynı yol: **Provide** > **Fleet** > **Add machines** > **Windows** > **Already installed? Get a provision token** > **Token for a diskless venue** > **Continue** > **Create venue token**.) Spark'ta **Bunun yerine token kullan**'a tıklayın, token'ı yapıştırın, onay kutusunu işaretleyin ve **Bu token'la devam et**'e tıklayın. Yeni bilgisayarlar bu token'la bir yıl boyunca katılabilir.
+
+   İmajı hâlâ kullanılan bir kodun yanındaki **İptal et**'e (İngilizcesi **Revoke**) asla basmayın: henüz katılmamış bilgisayarlar artık katılamaz.
+   </details>
+5. **Oyun diskini seçin.** Spark **Kafe bilgisayarlarınız oyunları hangi diskten açıyor?** diye sorar. O diski seçip **Devam**'a tıklayın. Diski aklınızda tutun; kafe bilgisayarında da aynısını seçeceksiniz. Windows yeniden onay isterse evet deyin. Sonra bütün satırlara tik gelene kadar bekleyin. İlk indirme büyük olduğu için biraz sürebilir. Pencereyi kapatsanız da işlem kendiliğinden devam eder.
+   Görmeniz gereken: **Her şey kuruldu. Bu pencereyi kapatabilirsiniz.**
+
+### Tek bir bilgisayarda
+
+6. **Spark Setup'ı süper modda çalıştırın.** Bir kafe bilgisayarını süper modda açın. Oyun diskine girip **Kinesis\Spark Setup** dosyasını çalıştırın. (Dosyayı göremiyorsanız 3. adımdaki indirme adresini kullanın.) Spark'ta **Süper moddaki kafe bilgisayarı** seçeneğinde **Devam**'a tıklayın. Bu bölüm birkaç dakika sürebilir. Spark **Windows'un yeniden başlatılması gerekiyor** derse **Şimdi yeniden başlat**'a tıklayın ve bilgisayarı yine süper modda açın: Spark kendiliğinden açılır ve kaldığı yerden devam eder.
+   Ardından Spark diskleri gösterir. Sunucuda seçtiğiniz disk en üstte, seçili gelir: **Devam**'a tıklayın. Burada hesap bağlamazsınız; bağlantı sunucudan gelir.
+7. **İmajı kaydedin.** Spark **İmajı henüz kaydetmeyin** derken kaydetmeyin. Yeşil **İmajı kaydedin** kutusu çıkınca yazanı yapın: **Bu bilgisayarı kapat**'a tıklayın, imajı disksiz sisteminizde kaydedin ve süper modu kapatın. Bilgisayarlarınızın iyi çalıştığını görene kadar önceki imajı saklayın.
+8. **Bir bilgisayarı açıp kontrol edin.** Bir kafe bilgisayarını her zamanki gibi açın. Birkaç dakika içinde Kinesis hesabınızda **Sağla** > **Filo** altında, **Spark durumu** sekmesinde görünür. Kasadan o bilgisayarda müşteri oturumu açın: Spark yaklaşık 20 saniyede durur. Yeniden kilitleyin: Spark yaklaşık bir dakikada işe döner. Hepsi doğruysa diğer bilgisayarları da yeniden başlatın.
+
+Bu kadar. Oyun diskindeki kurulum dosyası, işi bitince kendiliğinden silinir.
+
+## Spark'ı zaten kullanan kafeler
+
+**Eski Spark'ı asla önce kaldırmayın.** Yeni kurulum dosyasını eskisinin üzerine çalıştırın. Böylece bilgisayarlarınız hesabınızdaki yerini korur.
+
+1. Sunucuda 3, 4 ve 5. adımları yapın. Bilgisayarlarınızın şu an bağlı olduğu **aynı hesabı** bağlayın.
+2. Süper moddaki tek bir bilgisayarda 6, 7 ve 8. adımları yapın. Spark bu imajda zaten bulunduğunu ve her bilgisayarın kendi node'unu (hesabınızdaki yerini) koruyacağını söyler. **Devam**'a tıklayın. Spark, önceki sürümlerin imajda bıraktığı eski dosyaları da temizler.
+
+CafePlus kullanıyorsanız kasa bilgisayarındaki iki satır olduğu gibi kalır.
+
+## Kendi Windows'u olan bilgisayar
+
+Sunucudan açılmayan bir bilgisayarda [aynı kurulum dosyasını](https://portal.kinesis.network/spark-latest-installer) o bilgisayarda çalıştırın. **Normal bilgisayar**'ı seçin, **Devam**'a tıklayın ve ekranları izleyin. Hesabınızı yine telefonunuzla bağlarsınız. Böyle birden fazla bilgisayarınız varsa bunu her birinde yapın.
 
 ## Desteklenen kafe yazılımları
 
@@ -48,16 +81,40 @@ Bu kadar. İleride güncellemek için 3. ve 4. adımları tekrarlayın: Spark ke
 |---|---|
 | AKINSOFT CafePlus | [Türkçe](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/cafeplus.tr.md) · [English](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/cafeplus.md) |
 | PanCafe Pro | [Türkçe](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/pancafe.tr.md) · [English](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/pancafe.md) |
+| EveryCafe | Yapılacak bir şey yok |
 
-Başka bir kafe yazılımı mı kullanıyorsunuz? **support@kinesis.network** adresine yazın, ekleyelim.
+Başka bir kafe yazılımı mı kullanıyorsunuz? Spark o zaman müşteri oturumlarını kendisi göremez. Yazılımınız oturum açılınca ve bilgisayar kilitlenince bir komut çalıştırabiliyorsa Spark'ın son ekranda gösterdiği satırları ekleyin. **Bu satırlar olmadan Spark, müşteriler bilgisayarları kullanırken de çalışır.** **support@kinesis.network** adresine yazın, yardımcı olalım.
 
-## Günlük işleyiş ve imaj güncellemeleri
+## Günlük işleyiş
 
-* Düzenleme (Super Client) açılışındaki oyun ve Windows güncellemeleri Spark'tan bir şey istemez: imajı düzenlerken Spark çalışmaz ve bilgisayar kaydetmez.
-* İmajda Spark güncellemesinden ya da yeni bir NVIDIA sürücüsünden sonra: düzenleme açılışında Spark penceresini açın, **Bitir**'e basın, sonra imajı kaydedin.
+* **Spark güncellemeleri sunucudan gelir.** Sunucu her yeni sürümü indirir, önce kendisi dener ve oyun diskine koyar. Bilgisayarlarınız yeni sürümü bir sonraki yeniden başlatmada alır. İmajı düzenlemeniz gerekmez. Sunucuyu açık ve internete bağlı tutun.
+* **Linux bölümü de oyun diskinden gelir.** Spark işini kendine ait küçük bir Linux sisteminde yapar. Bilgisayarlarınız bunu artık oyun diskinden başlatır; böylece onun güncellemeleri de sunucudan gelir ve bunlar için imajı yeniden kaydetmezsiniz. İmajda bir kopyası yine durur: bir bilgisayar oyun diskindekini kullanamazsa bu kopyayı kullanır.
+* **Sunucunun durumunu görmek için** sunucuda Spark'ı açın. Sürümü, diski ve yapmanız gereken bir şey olup olmadığını gösterir. **Diski değiştir** ve **Hesabı değiştir** de oradadır.
+* **İkinci bir imajınız mı var?** Sunucuda Spark'ı açıp **Başka bir imaj kur**'a tıklayın. Sonra o imajla 6, 7 ve 8. adımları yapın.
+* **Süper modda yaptığınız oyun ve Windows güncellemeleri** için Spark'ta bir şey yapmanız gerekmez. Siz imajı düzenlerken Spark çalışmaz ve hesabınıza bilgisayar eklemez.
+* **İmaja yeni bir NVIDIA sürücüsü kurduysanız**, kaydetmeden önce Windows+R'ye basın, aşağıdaki satırı yapıştırıp Enter'a basın, **Devam**'a tıklayın ve **İmajı kaydedin** yazısını bekleyin. Spark disksiz sisteminizi tanımadığını söylediyse bunu her kaydetmeden önce yapın.
+
+  ```
+  "C:\Program Files\Dynamo\Dynamo.Spark.Ui.exe" --open
+  ```
 * **Spark'ı kafe yazılımınızın yasaklı programlar ya da "sonlandırılacak programlar" listesine asla eklemeyin**: kafe yazılımı her bilgisayarda Spark'ı durdurur.
 
 ## Bir sorun çıkarsa
+
+<details><summary>Spark "Süper mod kapalı" diyor</summary>
+
+Bu durumda yaptıklarınız imaja kaydedilmez. Bilgisayarı süper modda açın, sonra Spark Setup'ı yeniden çalıştırın.
+</details>
+
+<details><summary>Kafe bilgisayarı sunucuda seçtiğiniz diski göstermiyor</summary>
+
+Oyun diskinin süper modda bağlı olduğunu kontrol edin, sonra **Yeniden bak**'a tıklayın. Sunucudakinden farklı bir disk seçerseniz Spark bilgisayarlarınızda başlamaz.
+</details>
+
+<details><summary>Kafe bilgisayarını sunucudan önce kurdunuz</summary>
+
+Sorun değil. Spark bu durumda hesabınızı o bilgisayarda bağlamanızı ister; 4. adımdaki gibi yapın. Spark söylediğinde imajı kaydedin. Sonra sunucuyu aynı hesapla ve aynı diskle kurun, bilgisayarları yeniden başlatın.
+</details>
 
 <details><summary>Bir bilgisayar hesabınızda görünmüyor</summary>
 

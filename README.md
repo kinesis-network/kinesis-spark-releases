@@ -6,37 +6,70 @@ Kinesis rents out the graphics cards of your cafe PCs to people who need computi
 
 Curious what your PCs could earn? Try the [GPU earnings calculator](https://kinesis.network/grid/join/gpu-calculator).
 
-This guide sets it up for your whole cafe at once. You do it one time.
+This guide sets it up for your whole cafe: first on the server, then on one PC. You do it one time. After that, Spark updates itself through the server.
+
+* Spark is already in your cafe? Read [Cafes that already have Spark](#cafes-that-already-have-spark) first.
+* No server, or just one PC? See [A PC with its own Windows](#a-pc-with-its-own-windows).
 
 ## Before you start
 
-* Set aside about 30 minutes. Make sure the PC you work on has internet.
-* Make sure you can open, edit and save your Windows image and send it to the PCs in your system.
-* Make sure your PCs start from a server with one shared Windows image (a diskless system such as CCBoot). If your PCs have their own disks, just run the installer from step 4 on each PC and click **Set up this PC** under **A PC with its own disk**.
-* Make sure your cashier PC runs supported cafe software: see the [list below](#supported-cafe-software).
-* If your diskless system is not LingWo/NetKafem CCBoot (for example the original CCBoot), make sure the image already carries a working NVIDIA driver: Spark uses the image's driver and never installs one there. A PC whose graphics card that driver does not cover works without its GPU, and Kinesis sees it as `DRV_IMAGE_NO_DRIVER`.
+* **A diskless system.** Your PCs start from a server with one shared Windows image (such as CCBoot), and open their games from a disk on that server. This guide calls it the **game disk**.
+* **The server.** You can sign in to its Windows as an administrator, and it has internet. Its game disk needs at least 15 GB free, and its C: drive at least 1 GB.
+* **The image.** You can start one PC in super mode, save the image and send it to the PCs. The image needs Windows 11, version 22H2 or newer, with its updates installed.
+* **The PCs.** Virtualization (SVM on AMD, VT-x on Intel) is on in the BIOS of every PC.
+* **The graphics driver.** If your diskless system does not give the PCs their graphics driver by itself (for example the original CCBoot), the image must already carry a working NVIDIA driver. A PC whose graphics card that driver does not cover works without its GPU.
+* **Your cafe software.** See the [list below](#supported-cafe-software).
+
+**Super mode** is the mode in which you change the image and save it. CCBoot calls it **Super Client**.
+
+Spark's own screens are in English and Turkish: press **EN** or **TR** at the top right.
 
 ## Step by step
 
-1. **Create your Kinesis account.** Go to [portal.kinesis.network/signup](https://portal.kinesis.network/signup) and sign up with the cafe's own email. This website is your Kinesis account: your PCs and earnings show there. In the menu, click **Provide**, read the terms, tick the box and click **Agree & start providing**.
-2. **Set up your cafe software.** Follow the page for your software in the [list below](#supported-cafe-software). With CafePlus you add two lines on the cashier PC, so it tells Spark when a customer starts and leaves. With PanCafe there is nothing to add: Spark sees PanCafe's lock screen on each PC by itself (seen at every lock and every session open at a PanCafe cafe, 23 Nov 2026).
-3. **Open the image for editing.** Start one PC in your diskless system's edit mode, with write protection off (CCBoot: start it as **Super Client**; other diskless systems have the same thing under another name). Sign in to Windows. Everything below happens on this PC.
-4. **Download and run the installer.** Open the [latest release](https://github.com/kinesis-network/kinesis-spark-releases/releases/latest), download the file `spark-ui_windows_x64_v….exe` and run it. (The same file is in your Kinesis account: **Provide** > **Fleet** > **Add machines** > **Windows / WSL** > **Download Dynamo Spark**.) At the end, click **Launch**.
-   You should see: the Spark window.
-5. **Choose the diskless setup.** Spark's first screen asks which kind of PC this is: click **Set up a diskless PC** under **A diskless PC (CCBoot)**. (With CCBoot, Spark may open this page by itself.) Read the page, click **Continue venue setup** and say yes to the Windows prompt. Then click each button as it appears. If Windows asks to restart, that's fine: Spark comes back where it was.
-   You should see: the cafe setup, marked **Install**. (If this image already has Spark, it shows **Update** instead.)
-6. **Connect your account.** At **Connect to Kinesis**, click **Connect through the Portal**. Your Kinesis account opens in the browser: sign in and click **Authorize for this image**.
-   You should see: **Connected** in Spark. Every PC that starts from this image will appear in this account.
-   <details><summary>Can't sign in on this PC?</summary>
+### On the server
 
-   Use a code instead. On any other computer, sign in to your Kinesis account and go to **Provide** > **Fleet** > **Add machines** > **Windows / WSL**. Click the small link **Setting up a diskless venue image (CCBoot and similar)? Get a 1-year venue token**, then **Create venue token**, then the copy button. Get the code to this PC. In Spark, paste it into the **Or paste a token** field under the Portal button, tick the confirmation box and click **Continue with this token**. The code works for one year.
+1. **Get your Kinesis account ready.** Open the invite link we sent you, then sign up or sign in with the cafe's own email. No invite? Write to **support@kinesis.network**. This website, [portal.kinesis.network](https://portal.kinesis.network), is where your PCs and earnings show. In the menu, click **Provide**, read the terms, tick the box and click **Agree & start providing**.
+2. **Set up your cafe software.** Follow the page for your software in the [list below](#supported-cafe-software). With CafePlus you add two lines on the cashier PC, so it tells Spark when a customer starts and leaves. With PanCafe and EveryCafe there is nothing to add.
+3. **Install Spark on the server.** On the server, open **https://portal.kinesis.network/spark-latest-installer**. It downloads the newest installer. Run it, accept the licence, click **Install** and say yes when Windows asks for approval. If Windows says "Windows protected your PC", click **More info**, check that the publisher is Kinesis Network Inc., then click **Run anyway**.
+   You should see: Spark opens by itself and asks **Where are you installing Spark?** (If it does not open, click **Launch** in the installer.)
+4. **Choose Café server and connect your account.** Click **Continue** on the large option **Café server**. If another option is the large one, click **Café server** first. Spark now shows a QR code: scan it with your phone. No phone at hand? Go to the address on the screen and type the code there, or click **Open on this PC**. Sign in, check that the page and Spark show the same code, and click **Connect**.
+   You should see: Spark goes on by itself.
+   <details><summary>The account belongs to someone who isn't here?</summary>
 
-   Make the code in **your own** account, not the account of someone helping you: every PC joins the account the code came from, and that account gets the earnings. After saving the image, never press **Regenerate** on that page: PCs that have not joined yet could no longer join.
+   Click **Copy link** and send it to them. They can approve it from anywhere. You can close Spark in the meantime: when you open it again, it goes on from this step.
+
+   Connect the cafe's **own** account, not the account of someone helping you: every PC joins the account you connect here, and that account gets the earnings.
    </details>
-7. **Finish and save.** Go through the last screens. On the last one, click **Finish**. When Spark says **Setup is finished**, save the image in your diskless system the way you always do (CCBoot: save this PC's image as Super Client), and turn write protection back on.
-8. **Check that it works.** Start one cafe PC as usual. Within a few minutes, it appears in your Kinesis account under **Provide** > **Fleet**. Open a customer session on it from the cashier PC: Spark stops within about 20 seconds. Lock it again: Spark goes back to work within about a minute.
+   <details><summary>Can't connect this way?</summary>
 
-Done. To update later, repeat steps 3 and 4: Spark opens on **Update this venue image** by itself, and every PC keeps its place in your account.
+   Use a token instead. On any computer, sign in to your Kinesis account and go to **Provide** > **Fleet** > **Add machines** > **Windows**. Click the small link **Already installed? Get a provision token**, then **Token for a diskless venue**, then **Continue**, then **Create venue token**, and copy the token. In Spark, click **Use a token instead**, paste it, tick the confirmation box and click **Continue with this token**. New PCs can join with it for one year.
+
+   Never press **Revoke** next to a code whose image is still in use: PCs that have not joined yet could no longer join.
+   </details>
+5. **Choose the game disk.** Spark asks **Which disk do your café PCs open their games from?** Pick that disk and click **Continue**. Remember it: you will pick the same one on the café PC. If Windows asks for approval again, say yes. Then wait until every line has a tick. The first download is large, so this can take a while. It goes on by itself, also when you close the window.
+   You should see: **Everything is set up. You can close this window.**
+
+### On one PC
+
+6. **Run Spark Setup in super mode.** Start one cafe PC in super mode. Open the game disk and run **Kinesis\Spark Setup**. (Can't see the file? Use the same download link as in step 3.) In Spark, click **Continue** on **Café PC in super mode**. This part can take several minutes. If Spark says **Windows needs a restart**, click **Restart now** and start the PC in super mode again: Spark opens by itself and goes on.
+   Then Spark shows the disks. The one you set up from the server is already on top: click **Continue**. There is no account to connect here, it comes from the server.
+7. **Save the image.** Do not save while Spark says **Don't save the image yet**. When the green box **Save the image** appears, do what it says: click **Shut down this PC**, save the image in your diskless system and turn super mode off. Keep the previous image until your PCs run well.
+8. **Start one PC and check it.** Start one cafe PC as usual. Within a few minutes it appears in your Kinesis account under **Provide** > **Fleet**, on the **Spark Status** tab. Open a customer session on it from the cashier PC: Spark stops within about 20 seconds. Lock it again: Spark goes back to work within about a minute. If all of that is right, restart the rest of the PCs.
+
+Done. The setup file on the game disk removes itself when it is no longer needed.
+
+## Cafes that already have Spark
+
+**Never uninstall the old Spark first.** Run the new installer over it. Your PCs then keep their places in your account.
+
+1. Do steps 3 to 5 on the server. Connect the **same account** your PCs are in now.
+2. Do steps 6 to 8 on one PC in super mode. Spark says that it is already in this image and that every PC keeps its node (its place in your account). Click **Continue**. Spark also removes old files that earlier versions left in the image.
+
+With CafePlus, the two lines on the cashier PC stay as they are.
+
+## A PC with its own Windows
+
+For a PC that does not start from a server, run the [same installer](https://portal.kinesis.network/spark-latest-installer) on that PC. Choose **Normal PC**, click **Continue** and follow the screens. You connect it with your phone in the same way. If you have several of these PCs, do this on each one.
 
 ## Supported cafe software
 
@@ -48,16 +81,40 @@ Done. To update later, repeat steps 3 and 4: Spark opens on **Update this venue 
 |---|---|
 | AKINSOFT CafePlus | [English](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/cafeplus.md) · [Türkçe](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/cafeplus.tr.md) |
 | PanCafe Pro | [English](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/pancafe.md) · [Türkçe](https://github.com/kinesis-network/kinesis-spark-releases/blob/main/hooks/pancafe.tr.md) |
+| EveryCafe | Nothing to set up |
 
-Using different cafe software? Email **support@kinesis.network** and we'll add it.
+Using different cafe software? Spark then can't see your customers' sessions by itself. If your software can run a command when a session opens and when the PC locks, add the lines Spark shows on its last screen. **Without them, Spark keeps working while customers use the PCs.** Email **support@kinesis.network** and we'll help.
 
-## Day to day and image updates
+## Day to day
 
-* Game and Windows updates in an edit (Super Client) boot need nothing from Spark: while you edit the image, Spark does not work and does not register a PC.
-* After a Spark update or a new NVIDIA driver in the image: in the edit boot, open the Spark window, press **Finish**, then save the image.
+* **Spark updates come through the server.** The server downloads each new version, tries it itself and puts it on the game disk. Your PCs take it at their next restart. You do not have to edit the image. Keep the server on and connected to the internet.
+* **The Linux part comes from the game disk too.** Spark does its work in a small Linux system of its own. Your PCs now start it from the game disk, so its updates also arrive through the server and you do not save the image again for them. The image keeps its own copy: if a PC can't use the one on the game disk, it uses that.
+* **To see how the server is doing**, open Spark on it. It shows the version, the disk and whether anything needs you. **Change disk** and **Change account** are there too.
+* **A second image?** On the server, open Spark and click **Set up another image**. Then do steps 6 to 8 with that image.
+* **Game and Windows updates** in super mode need nothing from Spark. While you edit the image, Spark does not work and does not add a PC to your account.
+* **After you put a new NVIDIA driver in the image**, and before you save it: press Windows+R, paste the line below, press Enter, click **Continue** and wait for **Save the image**. Do this before every save if Spark told you that it does not recognise your diskless system.
+
+  ```
+  "C:\Program Files\Dynamo\Dynamo.Spark.Ui.exe" --open
+  ```
 * **Never add Spark to your cafe software's banned-program or "programs to terminate" list**: the cafe software would stop Spark on every PC.
 
 ## If something goes wrong
+
+<details><summary>Spark says "Super mode is off"</summary>
+
+Nothing would be saved this way. Start the PC in super mode, then open Spark Setup again.
+</details>
+
+<details><summary>The café PC does not show the disk from the server</summary>
+
+Check that the game disk is connected in super mode, then click **Look again**. If you pick a different disk than on the server, Spark won't start on your PCs.
+</details>
+
+<details><summary>You set up the café PC before the server</summary>
+
+That is fine. Spark then asks you to connect your account on that PC, as in step 4. Save the image when Spark says so. Then set up the server with the same account and the same disk, and restart the PCs.
+</details>
 
 <details><summary>A PC does not show up in your account</summary>
 
