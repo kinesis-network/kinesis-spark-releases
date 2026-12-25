@@ -32,11 +32,11 @@ Spark'ın ekranları Türkçe ve İngilizcedir. İlk açılışta İngilizce gel
 2. **Kafe yazılımınızı ayarlayın.** [Aşağıdaki listeden](#desteklenen-kafe-yazılımları) kendi yazılımınızın sayfasını izleyin. CafePlus'ta kasa bilgisayarına iki satır eklersiniz; böylece CafePlus, müşteri oturduğunda ve kalktığında Spark'a haber verir. PanCafe ve EveryCafe'de eklenecek bir şey yoktur.
 3. **Spark'ı sunucuya kurun.** Sunucuda **https://portal.kinesis.network/spark-latest-installer** adresini açın; en yeni kurulum dosyası iner. Dosyayı çalıştırın, lisansı kabul edin, **Install**'a (kur) tıklayın ve Windows onay isteyince evet deyin. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa **Ek bilgi**'ye tıklayın, yayımcının Kinesis Network Inc. olduğunu kontrol edin ve **Yine de çalıştır**'a tıklayın.
    Görmeniz gereken: Spark kendiliğinden açılır ve **Spark'ı nereye kuruyorsunuz?** diye sorar. (Açılmazsa kurulum penceresinde **Launch**'a (başlat) tıklayın.)
-4. **Kafe sunucusu'nu seçin ve hesabınızı bağlayın.** Büyük seçenek olan **Kafe sunucusu**'nda **Devam**'a tıklayın. Büyük seçenek başka biriyse önce **Kafe sunucusu**'na tıklayın. Spark bir QR kodu gösterir: telefonunuzla okutun. Telefonunuz yanınızda değilse ekrandaki adrese gidip kodu yazın ya da **Bu bilgisayarda aç**'a tıklayın. Oturum açın, sayfadaki kodla Spark'taki kodun aynı olduğunu kontrol edin ve **Bağlan**'a tıklayın.
+4. **Kafe sunucusu'nu seçin ve hesabınızı bağlayın.** Büyük seçenek olan **Kafe sunucusu**'nda **Devam**'a tıklayın. Büyük seçenek başka biriyse önce **Kafe sunucusu**'na tıklayın. Spark bir QR kodu gösterir: telefonunuzla okutun. Telefonunuz yanınızda değilse ekrandaki adrese tıklayın: sayfa sunucuda, kod yazılmış olarak açılır. Oturum açın, sayfadaki kodla Spark'taki kodun aynı olduğunu kontrol edin ve **Bağlan**'a tıklayın.
    Görmeniz gereken: Spark kendiliğinden sonraki ekrana geçer.
    <details><summary>Hesabın sahibi yanınızda değil mi?</summary>
 
-   **Bağlantıyı kopyala**'ya tıklayıp bağlantıyı ona gönderin. Nerede olursa olsun onaylayabilir. Bu arada Spark'ı kapatabilirsiniz; yeniden açtığınızda bu adımdan devam eder.
+   Adresin yanındaki kopyalama düğmesine (**Bağlantıyı kopyala**) tıklayıp bağlantıyı ona gönderin. Nerede olursa olsun onaylayabilir. Bu arada Spark'ı kapatabilirsiniz; yeniden açtığınızda bu adımdan devam eder.
 
    Size yardım eden birinin hesabını değil, kafenin **kendi** hesabını bağlayın: her bilgisayar burada bağladığınız hesaba katılır ve kazanç o hesaba gider.
    </details>
@@ -89,8 +89,8 @@ Başka bir kafe yazılımı mı kullanıyorsunuz? Spark o zaman müşteri oturum
 
 * **Spark güncellemeleri sunucudan gelir.** Sunucu her yeni sürümü indirir, önce kendisi dener ve oyun diskine koyar. Bilgisayarlarınız yeni sürümü bir sonraki yeniden başlatmada alır. İmajı düzenlemeniz gerekmez. Sunucuyu açık ve internete bağlı tutun.
 * **Linux bölümü de oyun diskinden gelir.** Spark işini kendine ait küçük bir Linux sisteminde yapar. Bilgisayarlarınız bunu artık oyun diskinden başlatır; böylece onun güncellemeleri de sunucudan gelir ve bunlar için imajı yeniden kaydetmezsiniz. İmajda bir kopyası yine durur: bir bilgisayar oyun diskindekini kullanamazsa bu kopyayı kullanır.
-* **Sunucunun durumunu görmek için** sunucuda Spark'ı açın. Sürümü, diski ve yapmanız gereken bir şey olup olmadığını gösterir. **Diski değiştir** ve **Hesabı değiştir** de oradadır.
-* **İkinci bir imajınız mı var?** Sunucuda Spark'ı açıp **Başka bir imaj kur**'a tıklayın. Sonra o imajla 6, 7 ve 8. adımları yapın.
+* **Sunucunun durumunu görmek için** sunucuda Spark'ı açın. **Her şey güncel** ya da neyin eksik olduğu yazar; sürümü, diski ve hesabı da gösterir. **Diski değiştir** ve **Hesabı değiştir** de oradadır.
+* **İkinci bir Windows imajınız mı var?** O imajla 6, 7 ve 8. adımları yapın. 6. adımda dosya yerine indirme bağlantısını kullanın (sunucudaki Spark'ta ve 3. adımda): ilk imaj tamamlanınca Spark dosyayı oyun diskinden kaldırır.
 * **Süper modda yaptığınız oyun ve Windows güncellemeleri** için Spark'ta bir şey yapmanız gerekmez. Siz imajı düzenlerken Spark çalışmaz ve hesabınıza bilgisayar eklemez.
 * **İmaja yeni bir NVIDIA sürücüsü kurduysanız**, kaydetmeden önce Windows+R'ye basın, aşağıdaki satırı yapıştırıp Enter'a basın, **Devam**'a tıklayın ve **İmajı kaydedin** yazısını bekleyin. Spark disksiz sisteminizi tanımadığını söylediyse bunu her kaydetmeden önce yapın.
 

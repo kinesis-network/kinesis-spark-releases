@@ -2,6 +2,30 @@
 
 # Spark'ta yenilikler
 
+## 0.5.3 (25 Aralık 2026)
+
+### Kafeler
+
+- **Sunucu sayfası Spark'ın durumunu gösterir.** Sunucuda Spark'ı yeniden açtığınızda ilk satır her şeyin güncel olup
+  olmadığını söyler. Altında sürüm, disk ve hesap, bunları değiştiren düğmelerle birlikte durur.
+- **Kırmızı yalnızca size iş düştüğünde.** Yarıda kalan bir indirme, yaklaşık ne zaman devam edeceğiyle birlikte
+  duraklatılmış görünür. Kırmızı satır, yapmanız gereken bir şey olduğunu gösterir; örneğin dolu bir disk.
+- **Yalnızca kullanabileceğiniz diskler.** Kurulum artık gizli diskleri ve Spark için çok küçük olanları listelemez. Dolu
+  bir oyun diski ise nedeniyle birlikte yine gösterilir.
+- **Eskiden kafe bilgisayarı olan bir bilgisayar da sunucu olabilir.** Önceki bir kafe kurulumundan ayar kalmış bir
+  bilgisayarda tek seçenek kafe bilgisayarıydı. Artık orada **Kafe sunucusu**'nu da seçebilirsiniz.
+- **İkinci bir Windows imajı.** **Başka bir imaj kur** düğmesi kalktı. Onun yerine sunucu sayfasındaki indirme
+  bağlantısını kullanın.
+
+### Herkes
+
+- **Windows'un onayı sormadan reddettiği bilgisayarlarda da kurulum çalışır.** Bazı bilgisayarlarda Windows, kimse
+  **Evet**'e basamadan Spark'ı reddediyordu ve kurulum orada kalıyordu. Spark zaten yönetici olarak çalışıyorsa artık
+  devam eder. Devam edemezse ne yapmanız gerektiğini söyler.
+- **Spark artık gerçekten kendiliğinden açılır:** 0.5.2'de kurulum bitince **Launch**'a (başlat) basmanız gerekiyordu.
+- **Bağlanmak daha kolay.** Ekrandaki adrese tıklayın, sayfa bu bilgisayarda açılır. Bağlantıyı başkasına göndermek için
+  yanındaki kopyalama düğmesini kullanın.
+
 ## 0.5.2 (24 Aralık 2026)
 
 ### Kafeler
@@ -66,8 +90,8 @@ Spark'ın arka plandaki hizmeti için küçük bir güncelleme. Kurulum dosyası
 
 ### Kafeler
 
-- **TayNet: Spark yeni CCBoot istemcisinin günlüğünü yeniden okuyor; müşteri açılışları doğrulanıyor, düzenleme
-  açılışları reddediliyor.** TayNet'in CCBoot istemcisi 28 Kasım 2026'dan beri günlüğünü yeni bir biçimde yazıyor ve
+- **CCBoot: Spark yeni CCBoot istemcisinin günlüğünü yeniden okuyor; müşteri açılışları doğrulanıyor, düzenleme
+  açılışları reddediliyor.** CCBoot istemcisi 28 Kasım 2026'dan beri günlüğünü yeni bir biçimde yazıyor ve
   Spark onda hiç açılış bulamıyordu. Spark artık hem eski hem yeni biçimi okuyor.
 - **Yalnızca iç değişiklik.** Kafe bilgisayarları artık daha önce Spark'ın telemetri sunucusundan aldıkları bir ayarı
   Kinesis portalından istiyor. Bilgisayarlarda hiçbir şey değişmiyor: Kinesis bir test için açmadıkça ayar kapalı kalır.

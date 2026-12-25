@@ -2,6 +2,30 @@
 
 # What's new in Spark
 
+## 0.5.3 (25 December 2026)
+
+### Cafes
+
+- **The server page shows how Spark is doing.** Open Spark on the server again and the first line says whether
+  everything is up to date. Below it are the version, the disk and the account, with the buttons to change them.
+- **Red only when you are needed.** A download that breaks off is shown as paused, with about when it goes on. A red line
+  means there is something for you to do, for example a disk that is full.
+- **Only disks you can use.** Setup no longer lists hidden disks or disks that are too small for Spark. A game disk that
+  is full is still shown, with the reason.
+- **Café server on a PC that was a café PC before.** On a PC with settings left from an earlier cafe setup, the café PC
+  was the only choice. You can now choose **Café server** there too.
+- **A second Windows image.** The button **Set up another image** is gone. Use the download link on the server page
+  instead.
+
+### Everyone
+
+- **Setup works where Windows refuses the approval without asking.** On some PCs Windows turned Spark down before anyone
+  could press **Yes**, and setup stopped there. When Spark already runs as an administrator, it now goes on. When it
+  can't, it says what to do.
+- **Spark really opens by itself** when the installer is done. In 0.5.2 the installer waited for you to press **Launch**.
+- **Connecting is simpler.** Click the address on the screen to open it on this PC, or use the copy button next to it to
+  send the link to someone else.
+
 ## 0.5.2 (24 December 2026)
 
 ### Cafes
@@ -64,8 +88,8 @@ A small update of Spark's background service. The installer stayed at 0.5.0.
 
 ### Cafes
 
-- **TayNet: Spark reads the new CCBoot client's log again, so customer boots are confirmed and edit boots refused.**
-  Since 28 Nov 2026 TayNet's CCBoot client writes its log in a new format, and Spark found no boot in it. Spark now
+- **CCBoot: Spark reads the new CCBoot client's log again, so customer boots are confirmed and edit boots refused.**
+  Since 28 Nov 2026 the CCBoot client writes its log in a new format, and Spark found no boot in it. Spark now
   reads both the old and the new format.
 - **Internal change only.** Cafe PCs now ask Kinesis's portal for a setting they used to receive from Spark's telemetry
   server. Nothing changes on the PCs: the setting stays switched off unless Kinesis switches it on for a test.

@@ -32,11 +32,11 @@ Spark's own screens are in English and Turkish: press **EN** or **TR** at the to
 2. **Set up your cafe software.** Follow the page for your software in the [list below](#supported-cafe-software). With CafePlus you add two lines on the cashier PC, so it tells Spark when a customer starts and leaves. With PanCafe and EveryCafe there is nothing to add.
 3. **Install Spark on the server.** On the server, open **https://portal.kinesis.network/spark-latest-installer**. It downloads the newest installer. Run it, accept the licence, click **Install** and say yes when Windows asks for approval. If Windows says "Windows protected your PC", click **More info**, check that the publisher is Kinesis Network Inc., then click **Run anyway**.
    You should see: Spark opens by itself and asks **Where are you installing Spark?** (If it does not open, click **Launch** in the installer.)
-4. **Choose Café server and connect your account.** Click **Continue** on the large option **Café server**. If another option is the large one, click **Café server** first. Spark now shows a QR code: scan it with your phone. No phone at hand? Go to the address on the screen and type the code there, or click **Open on this PC**. Sign in, check that the page and Spark show the same code, and click **Connect**.
+4. **Choose Café server and connect your account.** Click **Continue** on the large option **Café server**. If another option is the large one, click **Café server** first. Spark now shows a QR code: scan it with your phone. No phone at hand? Click the address on the screen: it opens on the server with the code filled in. Sign in, check that the page and Spark show the same code, and click **Connect**.
    You should see: Spark goes on by itself.
    <details><summary>The account belongs to someone who isn't here?</summary>
 
-   Click **Copy link** and send it to them. They can approve it from anywhere. You can close Spark in the meantime: when you open it again, it goes on from this step.
+   Click the copy button next to the address (**Copy link**) and send them the link. They can approve it from anywhere. You can close Spark in the meantime: when you open it again, it goes on from this step.
 
    Connect the cafe's **own** account, not the account of someone helping you: every PC joins the account you connect here, and that account gets the earnings.
    </details>
@@ -89,8 +89,8 @@ Using different cafe software? Spark then can't see your customers' sessions by 
 
 * **Spark updates come through the server.** The server downloads each new version, tries it itself and puts it on the game disk. Your PCs take it at their next restart. You do not have to edit the image. Keep the server on and connected to the internet.
 * **The Linux part comes from the game disk too.** Spark does its work in a small Linux system of its own. Your PCs now start it from the game disk, so its updates also arrive through the server and you do not save the image again for them. The image keeps its own copy: if a PC can't use the one on the game disk, it uses that.
-* **To see how the server is doing**, open Spark on it. It shows the version, the disk and whether anything needs you. **Change disk** and **Change account** are there too.
-* **A second image?** On the server, open Spark and click **Set up another image**. Then do steps 6 to 8 with that image.
+* **To see how the server is doing**, open Spark on it. It says **Everything is up to date** or what is not, and shows the version, the disk and the account. **Change disk** and **Change account** are there too.
+* **A second Windows image?** Do steps 6 to 8 with that image. In step 6, use the download link instead of the file (it is in Spark on the server, and in step 3): Spark removes the file from the game disk once the first image is done.
 * **Game and Windows updates** in super mode need nothing from Spark. While you edit the image, Spark does not work and does not add a PC to your account.
 * **After you put a new NVIDIA driver in the image**, and before you save it: press Windows+R, paste the line below, press Enter, click **Continue** and wait for **Save the image**. Do this before every save if Spark told you that it does not recognise your diskless system.
 
