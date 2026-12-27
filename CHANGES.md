@@ -2,6 +2,58 @@
 
 # What's new in Spark
 
+## 0.5.4 (27 December 2026)
+
+This version updates Spark's window and its background service, and brings a new installer.
+
+### Cafes
+
+- **EveryCafe: Spark stays off during every kind of session.** EveryCafe marks some sessions differently, most likely
+  those with a fixed length. Spark took such a PC for a free one and could work while a customer was playing. Now every
+  open session keeps Spark off, and only EveryCafe closing the session makes the PC free again.
+- **Setup no longer breaks off while Windows is working.** To run Spark, setup turns on a part of Windows. On some PCs
+  Windows needs more than 5 minutes for it, and Spark stopped it then. Now Windows gets the time it needs, and the
+  screen shows that it is still working, also when Windows is repairing its own files.
+- **Every step in view.** Checking the PC, the Windows part, WSL, the restart and Spark's Linux part each have their own
+  line. Downloads show how much has arrived, how fast it goes and how long is left. The moving signs really move now.
+- **Faster downloads where one connection is slow.** Setup tries several connections for WSL and keeps them only when
+  they help. A download that breaks off goes on where it stopped.
+- **Setup says it when a Windows image can't be used.** On some images Windows' own files are damaged. Windows then says
+  that the part is on although its files are missing. Setup now checks the files themselves, before it downloads WSL,
+  and tells you to use another image and not to save this one.
+- **Windows updates turned off in your image?** That is usually no problem. Only when Windows could not get its files for
+  that reason does setup ask you to turn updates on. It tells you when you can turn them off again, before you save.
+  Spark never changes your update settings itself.
+- **No more restart after restart.** On some images Windows turns that part off again while the PC restarts. Setup now
+  says so instead of asking for the next restart.
+- **Setup notices a PC that does not keep its changes** over the restart, and stops there.
+- **Setup tries again by itself, and stops when that does not help.** After three equal failures you see one plain page:
+  what happened, this PC's name, the version, the time and a code. A photo of it is enough for us to help.
+- **Linux from the game disk starts without internet too.** When a PC can't ask whether Kinesis' certificate was revoked,
+  Spark now starts it after a minute. Everything else about the signature must still be right.
+- **Spark stops without a long wait.** Since 0.5.2, Spark on a café PC could in rare cases take 30 seconds to stop. That is
+  fixed.
+- **A full disk on the server.** Once there is room again, Spark goes on at its next look, without waiting for hours.
+- **The server page says what it knows.** When Spark's service on the server is not running, the page says just that. The
+  CafePlus settings stay on the page, so you can copy them again.
+- **A server that was a café PC before.** Spark's window opens there again, with its shortcuts, and the old café PC part
+  stays off. If somebody chooses **Café server** on a café PC by mistake, setup says so before the image is saved.
+- **Getting ready: PCs started and shut down from Kinesis.** Kinesis can start a café PC, or shut it down when Spark is
+  sure that nobody uses it; this is not active until Kinesis switches its side on.
+
+### Home PCs
+
+- **Uninstalling removes the last trace.** Windows no longer tries to start Spark at sign-in after you removed it.
+
+### Everyone
+
+- **The icon by the clock says only what is true.** Its menu offers what works on this PC right now, and Spark's window
+  shows no pause or schedule on a PC that has none.
+- **Setup closes Spark by itself.** Installing, updating and uninstalling no longer stop at a Windows question about
+  files in use because Spark's window is open. If you cancel the setup, or it fails, Spark comes back.
+- **Fewer names in the logs.** In the logs a PC sends to Kinesis, the name of your own Windows folder is taken out of
+  a path wherever Spark recognizes it.
+
 ## 0.5.3 (25 December 2026)
 
 ### Cafes

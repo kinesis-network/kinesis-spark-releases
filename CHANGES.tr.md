@@ -2,6 +2,61 @@
 
 # Spark'ta yenilikler
 
+## 0.5.4 (27 Aralık 2026)
+
+Bu sürüm Spark'ın penceresini ve arka plandaki hizmetini günceller, yeni bir kurulum dosyasıyla gelir.
+
+### Kafeler
+
+- **EveryCafe: Spark her tür oturumda kapalı kalır.** EveryCafe bazı oturumları farklı işaretler; bunlar büyük
+  olasılıkla süresi belli olan oturumlardır. Spark böyle bir bilgisayarı boş sanıyor ve müşteri oynarken
+  çalışabiliyordu. Artık açık olan her oturum Spark'ı kapalı tutar; bilgisayar ancak EveryCafe oturumu kapattığında
+  yeniden boş sayılır.
+- **Windows çalışırken kurulum artık yarıda kesilmez.** Spark'ın çalışması için kurulum, Windows'un bir bileşenini açar.
+  Bazı bilgisayarlarda Windows bunun için 5 dakikadan uzun süreye ihtiyaç duyar ve Spark onu o anda durduruyordu. Artık
+  Windows'a gereken süre tanınır. Ekran, Windows kendi dosyalarını onarırken bile çalışmanın sürdüğünü gösterir.
+- **Bütün adımlar göz önünde.** Bilgisayarın kontrolü, Windows bileşeni, WSL, yeniden başlatma ve Spark'ın Linux bölümü
+  ayrı satırlardadır. İndirmelerde ne kadarının geldiği, hızı ve kalan süre görünür. Dönen işaretler artık gerçekten
+  döner.
+- **Tek bağlantının yavaş kaldığı yerde daha hızlı indirme.** Kurulum WSL için birden çok bağlantı dener ve yalnızca işe
+  yararsa kullanır. Yarıda kalan indirme kaldığı yerden devam eder.
+- **Bir Windows imajı kullanılamıyorsa kurulum bunu söyler.** Bazı imajlarda Windows'un kendi dosyaları hasarlıdır. O
+  zaman Windows, dosyaları eksik olduğu hâlde bileşenin açık olduğunu söyler. Kurulum artık WSL'i indirmeden önce
+  dosyaların kendisini kontrol eder ve başka bir imaj kullanmanızı, bu imajı kaydetmemenizi söyler.
+- **İmajınızda Windows güncellemeleri kapalı mı?** Bu genellikle sorun değildir. Kurulum, yalnızca Windows dosyalarını bu
+  yüzden alamadıysa güncellemeleri açmanızı ister. Kaydetmeden önce ne zaman tekrar kapatabileceğinizi de söyler. Spark
+  güncelleme ayarlarınızı kendisi hiçbir zaman değiştirmez.
+- **Art arda yeniden başlatma yok.** Bazı imajlarda Windows, bilgisayar yeniden başlarken bu bileşeni tekrar kapatır.
+  Kurulum artık bir yeniden başlatma daha istemek yerine bunu söyler.
+- **Yeniden başlatınca değişiklikleri korumayan bilgisayarı** kurulum fark eder ve orada durur.
+- **Kurulum kendiliğinden yeniden dener, işe yaramazsa durur.** Aynı hata üç kez olursa sade bir sayfa görürsünüz: ne
+  olduğu, bu bilgisayarın adı, sürüm, saat ve bir kod. Yardım edebilmemiz için o sayfanın fotoğrafı yeterlidir.
+- **Oyun diskindeki Linux internetsiz de başlar.** Bilgisayar, Kinesis sertifikasının iptal edilip edilmediğini
+  soramıyorsa Spark onu artık bir dakika sonra başlatır. İmzanın geri kalan her şeyi yine doğru olmalıdır.
+- **Spark uzun beklemeden durur.** 0.5.2'den beri Spark'ın bir kafe bilgisayarında durması seyrek de olsa 30 saniye
+  sürebiliyordu. Bu düzeltildi.
+- **Sunucuda dolu disk.** Yer açılınca Spark saatlerce beklemeden, bir sonraki bakışında devam eder.
+- **Sunucu sayfası yalnızca bildiğini söyler.** Spark'ın sunucudaki hizmeti çalışmıyorsa sayfa tam olarak bunu yazar.
+  CafePlus ayarları da sayfada kalır; gerektiğinde yeniden kopyalayabilirsiniz.
+- **Eskiden kafe bilgisayarı olan sunucu.** Spark penceresi orada yeniden açılır, kısayolları geri gelir ve eski kafe
+  bilgisayarı bölümü kapalı kalır. Biri yanlışlıkla bir kafe bilgisayarında **Kafe sunucusu**'nu seçerse kurulum bunu
+  imaj kaydedilmeden önce söyler.
+- **Hazırlık: Kinesis'ten bilgisayar açma ve kapatma.** Kinesis bir kafe bilgisayarını açabilir, Spark kimsenin
+  kullanmadığından emin olduğunda da kapatabilir; bu, Kinesis kendi tarafında açana kadar etkin değildir.
+
+### Ev bilgisayarları
+
+- **Kaldırınca iz kalmaz.** Spark'ı kaldırdıktan sonra Windows, oturum açılışında onu başlatmaya çalışmaz.
+
+### Herkes
+
+- **Saatin yanındaki simge yalnızca doğru olanı söyler.** Menüsünde o anda bu bilgisayarda işe yarayanlar bulunur; Spark
+  penceresi de duraklatması ya da takvimi olmayan bir bilgisayarda bunları göstermez.
+- **Kurulum Spark'ı kendisi kapatır.** Kurma, güncelleme ve kaldırma, Spark penceresi açık olduğu için Windows'un
+  kullanımdaki dosyalar sorusunda artık takılmaz. Kurulumu iptal ederseniz ya da kurulum başarısız olursa Spark geri gelir.
+- **Günlüklerde daha az ad.** Bir bilgisayarın Kinesis'e gönderdiği günlüklerde, Windows'taki kişisel klasörünüzün adı,
+  Spark'ın tanıdığı her yerde yoldan çıkarılır.
+
 ## 0.5.3 (25 Aralık 2026)
 
 ### Kafeler
