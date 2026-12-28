@@ -2,6 +2,37 @@
 
 # What's new in Spark
 
+## 0.5.6 (28 December 2026)
+
+This version updates Spark's window and its background service, and brings a new installer.
+
+### Cafes
+
+- **A graphics card that starts a little late.** On some PCs Windows starts the graphics card a minute or two after
+  Spark's first look. Spark then went on saying "no driver" for up to 18 minutes, although the card already worked. It
+  now shows what is true. Nothing else changes for these PCs, and Spark installs no driver because of this.
+- **The café server's page keeps up.** It goes on reading the server's state after an error, where it could stand still
+  until Spark was restarted. "Change disk" and "Change account" now look like the buttons they are.
+
+### New installs
+
+- **New installs say Spark everywhere.** The folder is `C:\Program Files\Kinesis Spark`, and the background service and
+  its Windows account have Spark's name too. A PC that already has Spark changes nothing: it keeps its folder
+  ("Dynamo"), its settings and its node, and takes every update as before.
+- **CafePlus, only for a new Windows image.** Spark shows two new lines for the register. They work on your old and new
+  images alike, so you can replace the old ones at any time.
+- **A list of allowed programs by folder**, in your antivirus or café program, names `C:\Program Files\Dynamo`. For a new
+  install add `C:\Program Files\Kinesis Spark` too, or allow programs signed by Kinesis Network Inc.
+- **On a Windows image that you set up new with 0.5.6, use only setup files of 0.5.6 or later from then on**, also if
+  you have uninstalled Spark there. An older setup file does not find your café's settings, which stay in the new
+  folder, and your PCs would join your account a second time, as new ones. Delete older setup files you kept.
+
+### Everyone
+
+- **A Spark window that stopped working comes back.** In rare cases the window still looked right, but its buttons did
+  nothing until Spark was restarted. Now it is enough to close the window and open it again. If a setup step is running
+  at that moment, the window waits until the step has ended. A window that works keeps what you typed.
+
 ## 0.5.5 (28 December 2026)
 
 This version updates Spark's window and its background service, and brings a new installer.

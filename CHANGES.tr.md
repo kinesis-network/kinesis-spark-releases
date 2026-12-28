@@ -2,6 +2,40 @@
 
 # Spark'ta yenilikler
 
+## 0.5.6 (28 Aralık 2026)
+
+Bu sürüm Spark'ın penceresini ve arka plandaki hizmetini günceller, yeni bir kurulum dosyasıyla gelir.
+
+### Kafeler
+
+- **Biraz geç başlayan ekran kartı.** Bazı bilgisayarlarda Windows ekran kartını Spark'ın ilk bakışından bir iki dakika
+  sonra başlatır. Kart çalıştığı halde Spark 18 dakikaya kadar "sürücü yok" demeyi sürdürüyordu. Artık doğru durumu
+  gösterir. Bu bilgisayarlarda başka bir şey değişmez, Spark bu yüzden sürücü kurmaz.
+- **Kafe sunucusunun sayfası güncel kalır.** Sayfa bir hatadan sonra da sunucunun durumunu okumayı sürdürür. Eskiden
+  Spark yeniden başlatılana kadar eski durumda kalabiliyordu. "Diski değiştir" ve "Hesabı değiştir" artık düğme gibi
+  görünür.
+
+### Yeni kurulumlar
+
+- **Yeni kurulumlarda her yerde Spark yazıyor.** Klasör artık `C:\Program Files\Kinesis Spark`; arka plan hizmeti ve onun
+  Windows hesabı da Spark adını taşıyor. Spark'ın zaten kurulu olduğu bir bilgisayarda hiçbir şey değişmez: klasörünü
+  ("Dynamo"), ayarlarını ve düğümünü korur, güncellemeleri eskisi gibi alır.
+- **CafePlus, yalnızca yeni bir Windows imajı için.** Spark kasaya yazılacak iki yeni satır gösterir. Bu satırlar eski ve
+  yeni imajlarda çalışır; eskilerini dilediğiniz zaman değiştirebilirsiniz.
+- **Klasöre göre izin listesi**, virüs programınızda ya da kafe programınızda, `C:\Program Files\Dynamo` klasörünü gösterir.
+  Yeni bir kurulum için `C:\Program Files\Kinesis Spark` klasörünü de ekleyin ya da Kinesis Network Inc. imzalı programlara
+  izin verin.
+- **0.5.6 ile yeni kurduğunuz bir Windows imajında bundan sonra yalnızca 0.5.6 ya da daha yeni kurulum dosyalarını
+  kullanın**, Spark'ı oradan kaldırmış olsanız bile. Daha eski bir kurulum dosyası, yeni klasörde kalan kafe
+  ayarlarınızı bulamaz ve bilgisayarlarınız hesabınıza ikinci kez, yeni bilgisayarlar olarak eklenir. Sakladığınız
+  eski kurulum dosyalarını silin.
+
+### Herkes
+
+- **Çalışmayan Spark penceresi geri gelir.** Ender durumlarda pencere doğru görünüyor, ama düğmeleri Spark yeniden
+  başlatılana kadar çalışmıyordu. Artık pencereyi kapatıp yeniden açmak yeterli. O sırada bir kurulum adımı sürüyorsa
+  pencere adımın bitmesini bekler. Çalışan bir pencere yazdıklarınızı korur.
+
 ## 0.5.5 (28 Aralık 2026)
 
 Bu sürüm Spark'ın penceresini ve arka plandaki hizmetini günceller, yeni bir kurulum dosyasıyla gelir.
