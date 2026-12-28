@@ -2,6 +2,45 @@
 
 # Spark'ta yenilikler
 
+## 0.5.5 (28 Aralık 2026)
+
+Bu sürüm Spark'ın penceresini ve arka plandaki hizmetini günceller, yeni bir kurulum dosyasıyla gelir.
+
+### Kafeler
+
+- **Windows imajında artık Linux yok.** Spark'ın Linux bölümü artık yalnızca oyun diskinden çalışır. İmaj daha küçük kalır,
+  Linux bölümünün yeni sürümü de imaj değiştirilmeden bütün bilgisayarlara ulaşır. Yeni kurulumda önce kafenin
+  sunucusuna Spark kurun.
+- **İmajınız zaten kurulu mu? Bir şey yapmanız gerekmez.** Bilgisayarlarınız Linux'u zaten oyun diskinden kullanıyorsa
+  öyle devam eder, imajdaki eski Linux artık kullanılmaz. Kullanmıyorsa imajı bir sonraki kurulumunuza kadar her şey
+  olduğu gibi kalır.
+- **Linux başlayamazsa Spark nedenini söyler ve denemeyi sürdürür.** Oyun diski geri gelince Spark kendiliğinden devam eder.
+- **İmaj yeniden dolambaçsız kaydedilir.** Kurulum, siz kaydetmeden önce Linux'u bilgisayarda dener ve sorunun bilgisayarda
+  mı yoksa oyun diskinde mi olduğunu söyler.
+- **Windows'un çalıştıramadığı ekran kartı.** Kafe yazılımı NVIDIA sürücüsünü bazen eksik yükler. Spark artık bunu fark eder
+  ve o kartta iş başlatmaz. Bu sürümle kurulmuş imajlarda, bilgisayar boşken sürücüyü bir kez yeniden kurmayı da dener.
+- **Spark oyunun ortasında başlamaz.** Spark, kendi duraklatması bittiği anda, seyrek de olsa, müşteri oynarken bilgisayarı
+  boş sanabiliyordu. Bu düzeltildi.
+- **Kafenin sunucusundaki Spark penceresini kendisi günceller.** Bu, sürüm çıktıktan yaklaşık bir gün sonra ve pencereyi
+  kimse kullanmıyorken olur. Sunucu yeniden başlatılmaz.
+- **Hazırlık: Kinesis'ten yeniden başlatma.** Kinesis bir kafe bilgisayarını açıp kapatmanın yanında yeniden de
+  başlatabilecek. Bunu bir kişi isterse kilit ekranında yarım dakika yeterlidir; bu yüzden ara veren bir müşterinin arası sona
+  erebilir. Oturum açıkken, biri bilgisayarı kullanırken ya da kiralanmış bir uygulama çalışırken Spark yine reddeder. Bu,
+  Kinesis kendi tarafında açana kadar etkin değildir.
+
+### Ev bilgisayarları
+
+- **Windows çok eskiyse kurulum bunu hemen söyler.** Spark için Windows 10 sürüm 2004 (derleme 19041) veya daha yenisi
+  gerekir. Kurulum eskiden önce Windows'ta değişiklik yapıyor, sonra hatayla duruyordu. Artık bunu ilk ekranda söyler ve
+  hiçbir şeyi değiştirmez. Spark'ın zaten çalıştığı bilgisayarlar bundan etkilenmez.
+
+### Herkes
+
+- **Tek bir hata artık Spark'ın tamamını durdurmaz.** Arka plandaki hizmetin bir bölümü hata verirse o bölüm kendiliğinden
+  yeniden başlar, geri kalanı çalışmayı sürdürür. Hizmetin tamamını ara sıra durdurabilen bir hata da giderildi.
+- **Spark'ın adı artık her yerde Spark.** Görev Yöneticisi'nde, Windows'un listelerinde ve iletilerde "Dynamo" yerine
+  "Spark" yazar. Başka bir şey değişmez, klasörler yerinde kalır.
+
 ## 0.5.4 (27 Aralık 2026)
 
 Bu sürüm Spark'ın penceresini ve arka plandaki hizmetini günceller, yeni bir kurulum dosyasıyla gelir.

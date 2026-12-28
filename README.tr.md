@@ -88,7 +88,7 @@ Başka bir kafe yazılımı mı kullanıyorsunuz? Spark o zaman müşteri oturum
 ## Günlük işleyiş
 
 * **Spark güncellemeleri sunucudan gelir.** Sunucu her yeni sürümü indirir, önce kendisi dener ve oyun diskine koyar. Bilgisayarlarınız yeni sürümü bir sonraki yeniden başlatmada alır. İmajı düzenlemeniz gerekmez. Sunucuyu açık ve internete bağlı tutun.
-* **Linux bölümü de oyun diskinden gelir.** Spark işini kendine ait küçük bir Linux sisteminde yapar. Bilgisayarlarınız bunu artık oyun diskinden başlatır; böylece onun güncellemeleri de sunucudan gelir ve bunlar için imajı yeniden kaydetmezsiniz. İmajda bir kopyası yine durur: bir bilgisayar oyun diskindekini kullanamazsa bu kopyayı kullanır.
+* **Linux bölümü de oyun diskinden gelir.** Spark işini kendine ait küçük bir Linux sisteminde yapar. Bilgisayarlarınız bunu artık oyun diskinden başlatır; böylece onun güncellemeleri de sunucudan gelir ve bunlar için imajı yeniden kaydetmezsiniz. Bir bilgisayar oyun diskini kullanamazsa Spark nedenini söyler ve disk kullanılabilir olunca kendiliğinden başlar.
 * **Sunucunun durumunu görmek için** sunucuda Spark'ı açın. **Her şey güncel** ya da neyin eksik olduğu yazar; sürümü, diski ve hesabı da gösterir. **Diski değiştir** ve **Hesabı değiştir** de oradadır.
 * **İkinci bir Windows imajınız mı var?** O imajla 6, 7 ve 8. adımları yapın. 6. adımda dosya yerine indirme bağlantısını kullanın (sunucudaki Spark'ta ve 3. adımda): ilk imaj tamamlanınca Spark dosyayı oyun diskinden kaldırır.
 * **Süper modda yaptığınız oyun ve Windows güncellemeleri** için Spark'ta bir şey yapmanız gerekmez. Siz imajı düzenlerken Spark çalışmaz ve hesabınıza bilgisayar eklemez.
@@ -113,7 +113,7 @@ Oyun diskinin süper modda bağlı olduğunu kontrol edin, sonra **Yeniden bak**
 
 <details><summary>Kafe bilgisayarını sunucudan önce kurdunuz</summary>
 
-Sorun değil. Spark bu durumda hesabınızı o bilgisayarda bağlamanızı ister; 4. adımdaki gibi yapın. Spark söylediğinde imajı kaydedin. Sonra sunucuyu aynı hesapla ve aynı diskle kurun, bilgisayarları yeniden başlatın.
+İmajda daha önce Spark yoktuysa sorun değil. Spark bu durumda hesabınızı o bilgisayarda bağlamanızı ister; 4. adımdaki gibi yapın. Spark söylediğinde imajı kaydedin. Sonra sunucuyu aynı hesapla ve aynı diskle kurun, bilgisayarları yeniden başlatın. İmajda zaten Spark vardıysa önce sunucuyu kurun, sonra 6, 7 ve 8. adımları yapın.
 </details>
 
 <details><summary>Bir bilgisayar hesabınızda görünmüyor</summary>

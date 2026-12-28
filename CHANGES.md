@@ -2,6 +2,46 @@
 
 # What's new in Spark
 
+## 0.5.5 (28 December 2026)
+
+This version updates Spark's window and its background service, and brings a new installer.
+
+### Cafes
+
+- **The Windows image no longer holds a Linux.** Spark's Linux part now runs only from the game disk. That keeps the image
+  smaller, and a new version of the Linux part reaches every PC without a change to the image. For a new setup, set up
+  Spark on the café's server first.
+- **Is your image already set up? You don't have to do anything.** If your PCs already use Linux from the game disk, they
+  go on with it, and the old Linux in the image is no longer used. If they don't, everything stays as it is until you set
+  up the image the next time.
+- **When Linux can't start, Spark says why and keeps trying.** As soon as the game disk is back, Spark goes on by itself.
+- **The image can be saved again without a detour.** Setup tests Linux on the PC before you save, and tells you whether a
+  problem is on the PC or on the game disk.
+- **A graphics card that Windows can't run.** Sometimes the café software loads the NVIDIA driver only in part. Spark now
+  notices that and doesn't start work on that card. On images set up with this version, it also tries once to install the
+  driver again when the PC is free.
+- **Spark starts later, not in the middle of a game.** In rare cases Spark could take a PC for free at the moment its own
+  pause ended, although a customer was playing. That is fixed.
+- **Spark on the café's server updates its own window.** This happens about a day after a release, when nobody is using the
+  window. The server is not restarted.
+- **Getting ready: restart from Kinesis.** Besides starting and shutting down, Kinesis will be able to restart a café PC.
+  When a person asks for it, half a minute at the lock screen is enough, so a customer's pause can end that way. Spark still refuses
+  while a session is open, while somebody uses the PC and while a rented app runs. This is not active until Kinesis
+  switches its side on.
+
+### Home PCs
+
+- **Setup tells you at once when Windows is too old.** Spark needs Windows 10 version 2004 (build 19041) or newer. On an
+  older one, setup used to change Windows first and then stop with an error. Now it says so on the first screen and
+  changes nothing. A PC that already runs Spark is not affected.
+
+### Everyone
+
+- **One fault no longer stops all of Spark.** When a part of Spark's background service fails, that part starts again by
+  itself and the rest goes on. A fault that could stop the whole service now and then is fixed.
+- **Spark is called Spark.** In Task Manager, in Windows' lists and in messages you now read "Spark" where it said
+  "Dynamo". Nothing else changes: the folders stay where they are.
+
 ## 0.5.4 (27 December 2026)
 
 This version updates Spark's window and its background service, and brings a new installer.

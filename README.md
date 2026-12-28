@@ -88,7 +88,7 @@ Using different cafe software? Spark then can't see your customers' sessions by 
 ## Day to day
 
 * **Spark updates come through the server.** The server downloads each new version, tries it itself and puts it on the game disk. Your PCs take it at their next restart. You do not have to edit the image. Keep the server on and connected to the internet.
-* **The Linux part comes from the game disk too.** Spark does its work in a small Linux system of its own. Your PCs now start it from the game disk, so its updates also arrive through the server and you do not save the image again for them. The image keeps its own copy: if a PC can't use the one on the game disk, it uses that.
+* **The Linux part comes from the game disk too.** Spark does its work in a small Linux system of its own. Your PCs now start it from the game disk, so its updates also arrive through the server and you do not save the image again for them. If a PC can't use the game disk, Spark says why and starts by itself as soon as it can.
 * **To see how the server is doing**, open Spark on it. It says **Everything is up to date** or what is not, and shows the version, the disk and the account. **Change disk** and **Change account** are there too.
 * **A second Windows image?** Do steps 6 to 8 with that image. In step 6, use the download link instead of the file (it is in Spark on the server, and in step 3): Spark removes the file from the game disk once the first image is done.
 * **Game and Windows updates** in super mode need nothing from Spark. While you edit the image, Spark does not work and does not add a PC to your account.
@@ -113,7 +113,7 @@ Check that the game disk is connected in super mode, then click **Look again**. 
 
 <details><summary>You set up the café PC before the server</summary>
 
-That is fine. Spark then asks you to connect your account on that PC, as in step 4. Save the image when Spark says so. Then set up the server with the same account and the same disk, and restart the PCs.
+With an image that never had Spark, that is fine. Spark then asks you to connect your account on that PC, as in step 4. Save the image when Spark says so. Then set up the server with the same account and the same disk, and restart the PCs. If the image already had Spark, set up the server first, then do steps 6 to 8.
 </details>
 
 <details><summary>A PC does not show up in your account</summary>
