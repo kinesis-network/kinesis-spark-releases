@@ -12,14 +12,16 @@ You do this **once, on the cashier (kasa) PC**. CafePlus passes the setting to e
 2. **Top box** (runs when a customer starts): copy this line and paste it in, exactly as it is.
 
    ```
-   if exist "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" venue occupied --no-wait --no-window
+   cmd /v /c "cd /d C:\Program Files&path Kinesis Spark;Dynamo;!PATH!&Dynamo.Spark.WinService.exe venue occupied --no-wait --no-window" 2>nul
    ```
 
 3. **Bottom box** (runs when the PC is locked, the customer has left): copy this line and paste it in, exactly as it is.
 
    ```
-   if exist "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" venue vacant --no-wait --no-window
+   cmd /v /c "cd /d C:\Program Files&path Kinesis Spark;Dynamo;!PATH!&Dynamo.Spark.WinService.exe venue vacant --no-wait --no-window" 2>nul
    ```
+
+   Do your boxes already hold lines that start with `if exist`? They stay right for an image that already has Spark. Replace them when you set up a new image with 0.5.6 or later; the new lines work on both.
 
 4. **Save.**
    You should see: each box holds just its one line, nothing else. Do not change any part of it.

@@ -12,14 +12,16 @@ Bunu **bir kez, kasa bilgisayarında** yaparsınız. CafePlus ayarı kafedeki b�
 2. **Üstteki kutu** (müşteri oturumu başlarken çalışır): bu satırı kopyalayıp olduğu gibi yapıştırın.
 
    ```
-   if exist "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" venue occupied --no-wait --no-window
+   cmd /v /c "cd /d C:\Program Files&path Kinesis Spark;Dynamo;!PATH!&Dynamo.Spark.WinService.exe venue occupied --no-wait --no-window" 2>nul
    ```
 
 3. **Alttaki kutu** (bilgisayar kilitlenince, müşteri kalkınca çalışır): bu satırı kopyalayıp olduğu gibi yapıştırın.
 
    ```
-   if exist "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" "C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" venue vacant --no-wait --no-window
+   cmd /v /c "cd /d C:\Program Files&path Kinesis Spark;Dynamo;!PATH!&Dynamo.Spark.WinService.exe venue vacant --no-wait --no-window" 2>nul
    ```
+
+   Kutularınızda `if exist` ile başlayan satırlar mı var? İçinde zaten Spark olan imajlarda çalışmaya devam ederler. 0.5.6 ya da sonrasıyla yeni bir imaj kurduğunuzda bunlarla değiştirin; yeni satırlar ikisinde de çalışır.
 
 4. **Kaydedin.**
    Görmeniz gereken: her kutuda yalnızca kendi satırı var, başka bir şey yok. Satırın hiçbir yerini değiştirmeyin.

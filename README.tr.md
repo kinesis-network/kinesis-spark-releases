@@ -95,7 +95,7 @@ Başka bir kafe yazılımı mı kullanıyorsunuz? Spark o zaman müşteri oturum
 * **İmaja yeni bir NVIDIA sürücüsü kurduysanız**, kaydetmeden önce Windows+R'ye basın, aşağıdaki satırı yapıştırıp Enter'a basın, **Devam**'a tıklayın ve **İmajı kaydedin** yazısını bekleyin. Spark disksiz sisteminizi tanımadığını söylediyse bunu her kaydetmeden önce yapın.
 
   ```
-  "C:\Program Files\Dynamo\Dynamo.Spark.Ui.exe" --open
+  cmd /v /c "cd /d C:\Program Files&path Kinesis Spark;Dynamo;!PATH!&start Dynamo.Spark.Ui.exe --open"
   ```
 * **Spark'ı kafe yazılımınızın yasaklı programlar ya da "sonlandırılacak programlar" listesine asla eklemeyin**: kafe yazılımı her bilgisayarda Spark'ı durdurur.
 
@@ -118,11 +118,12 @@ Oyun diskinin süper modda bağlı olduğunu kontrol edin, sonra **Yeniden bak**
 
 <details><summary>Bir bilgisayar hesabınızda görünmüyor</summary>
 
-O bilgisayarda Başlat'a `cmd` yazın, **Komut İstemi**'ne sağ tıklayın ve **Yönetici olarak çalıştır**'ı seçin. Şu iki satırı çalıştırın:
+O bilgisayarda Başlat'a `cmd` yazın, **Komut İstemi**'ne sağ tıklayın ve **Yönetici olarak çalıştır**'ı seçin. Şu üç satırı çalıştırın:
 
 ```
-"C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" status
-"C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" venue doctor
+cd /d "C:\Program Files" & path Kinesis Spark;Dynamo;%PATH%
+Dynamo.Spark.WinService.exe status
+Dynamo.Spark.WinService.exe venue doctor
 ```
 
 Çıkan yazıları ve bilgisayarın adını **support@kinesis.network** adresine gönderin.

@@ -95,7 +95,7 @@ Using different cafe software? Spark then can't see your customers' sessions by 
 * **After you put a new NVIDIA driver in the image**, and before you save it: press Windows+R, paste the line below, press Enter, click **Continue** and wait for **Save the image**. Do this before every save if Spark told you that it does not recognise your diskless system.
 
   ```
-  "C:\Program Files\Dynamo\Dynamo.Spark.Ui.exe" --open
+  cmd /v /c "cd /d C:\Program Files&path Kinesis Spark;Dynamo;!PATH!&start Dynamo.Spark.Ui.exe --open"
   ```
 * **Never add Spark to your cafe software's banned-program or "programs to terminate" list**: the cafe software would stop Spark on every PC.
 
@@ -118,11 +118,12 @@ With an image that never had Spark, that is fine. Spark then asks you to connect
 
 <details><summary>A PC does not show up in your account</summary>
 
-On that PC, open Start, type `cmd`, right-click **Command Prompt** and choose **Run as administrator**. Run these two lines:
+On that PC, open Start, type `cmd`, right-click **Command Prompt** and choose **Run as administrator**. Run these three lines:
 
 ```
-"C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" status
-"C:\Program Files\Dynamo\Dynamo.Spark.WinService.exe" venue doctor
+cd /d "C:\Program Files" & path Kinesis Spark;Dynamo;%PATH%
+Dynamo.Spark.WinService.exe status
+Dynamo.Spark.WinService.exe venue doctor
 ```
 
 Send what they show, and the PC's name, to **support@kinesis.network**.
